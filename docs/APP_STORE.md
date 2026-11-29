@@ -336,18 +336,21 @@ metadata tiliga bog'liq emas.
 
 ### 7.3 Skrinshotlar
 
-- **iPhone uchun eng katta o'lcham yetarli:** 1320 × 2868 (yoki 1290 × 2796),
-  portret, PNG/JPEG, 1–10 ta (5–6 tavsiya etiladi). App Store Connect ularni
-  kichik ekranlar uchun o'zi kichraytiradi. **Media Manager** qaysi o'lcham
-  majburiyligini ko'rsatadi — o'shanga qarang.
+- **2026-11-29 holatida versiya sahifasidagi asosiy slot — "iPhone with
+  Dynamic Island (medium display)"**, ya'ni 6.1"/6.3": u faqat
+  **1206 × 2622** yoki 1179 × 2556 ni qabul qiladi va 1320 × 2868 ni
+  "File dimensions are invalid" deb rad etadi. Kichikroq ekranlar uchun
+  o'zi kichraytiradi. Portret, PNG/JPEG, 1–10 ta. **Media Manager** boshqa
+  slotlarni ko'rsatadi.
 - **Ilova faqat iPhone uchun bo'lsa, iPad skrinshot kerak emas** (8-bo'lim,
   1-band).
 - **Android skrinshotlarini ishlatmang.** Android status bar yoki navigatsiya
   tugmalari ko'rinsa — Guideline 2.3.10 bo'yicha rad etiladi.
-- **Tayyor (2026-11-27):**
-  [`docs/store/app-store-screenshots/`](store/app-store-screenshots/) —
-  `en/` English lokalizatsiyaga, `ru/` Russian'ga, har birida 8 ta,
-  1320 × 2868, alpha'siz. `uz-Latn/` ham bor, agar inglizcha sahifada o'zbekcha
+- **Tayyor:**
+  [`docs/store/app-store-screenshots/6.3-inch/`](store/app-store-screenshots/6.3-inch/)
+  (1206 × 2622, **shuni yuklang**) va `6.9-inch/` (1320 × 2868, katta ekran
+  sloti bo'lsa). Har birida `en/` English lokalizatsiyaga, `ru/` Russian'ga,
+  8 tadan, alpha'siz. `uz-Latn/` ham bor, agar inglizcha sahifada o'zbekcha
   interfeysni ko'rsatmoqchi bo'lsangiz. Yuklashdan oldin
   [notes.md](store/app-store-screenshots/notes.md)'dagi "Worth a look" bandini
   o'qing.
@@ -537,7 +540,7 @@ dan davom etadi.
 |---|---|---|---|---|
 | 1 | **"Top up" tugmasi "Payme va CLICK bilan keladi" degan edi** | 3.1.1 (tashqi to'lovga yo'naltirish), 2.1 (tugallanmagan funksiya) | ✅ **Hal qilindi, 2026-11-27 (owner qarori):** matn endi faqat "To'ldirish hozircha mavjud emas" deydi — to'rt variantda, ikkala platformada | Hech narsa. Build 49 dan boshlab. |
 | 2 | **Coin sotuvi** | 3.1.1 | Hozir sotuv yo'q, Coin faqat bepul ro'yxatdan o'tish bonusi | Launch'ni bloklamaydi. Sotuv boshlansa iOS'da **faqat In-App Purchase** (Payme/CLICK emas). Apple Small Business Program'da komissiya 15%. Buning uchun Paid Apps shartnomasi, bank hisobi (USD/SWIFT) va soliq formasi kerak bo'ladi. |
-| 3 | **Bo'sh ilova** | 2.1, 4.2 | Play launch'ida demo ma'lumot o'chirilgan, feed bo'sh edi. **2026-11-27 da tasdiqlandi:** `011000001` bilan production'da Recommended lentasi "Nothing here yet" ko'rsatdi | Yuborish kuni production'da **real faol vakansiyalar** borligini tekshiring. Bo'sh lenta reviewer'ga "ishlamaydigan ilova" bo'lib ko'rinadi. |
+| 3 | **Bo'sh ilova** | 2.1, 4.2 | Play launch'ida demo ma'lumot o'chirilgan, feed bo'sh edi. **2026-11-27 da tasdiqlandi:** `011000001` bilan production'da Recommended lentasi "Nothing here yet" ko'rsatdi. **Yechim 2026-11-29:** demo sandbox (backend `bad3554`) — demo akkauntlar faqat demo ma'lumotni, haqiqiylar faqat haqiqiyni ko'radi; production'ga to'liq demo seed qo'yiladi (TEST_ACCOUNTS.md, *Kept apart*) | Deploy → backup → `seed:demo:clean` → `seed:demo`; keyin yuborish kuni production'da **real faol vakansiyalar** borligini tekshiring. Bo'sh lenta reviewer'ga "ishlamaydigan ilova" bo'lib ko'rinadi. |
 | 4 | **Server o'chiq bo'lsa** | 2.1 | API bitta Windows mashinada, Cloudflare tunnel orqali | Review paytida (1–3 kun) `https://hh.qitmir.uz/health` `ok` bo'lishi shart. |
 | 5 | **Foydalanuvchi kontenti** | 1.2 | ✅ xabar va vakansiyaga shikoyat, ✅ bloklash, ✅ moderatsiya, ✅ aloqa email'i | Apple ba'zan "foydalanuvchilar haqoratli kontentga **nol tolerantlik** shartini qabul qilishi kerak" deb talab qiladi. Ilovada foydalanish shartlari (ToS) yo'q. Rad etilsa — qisqa shartlar sahifasi va rozilik oynasida havola. Advokat bilan oldindan tayyorlab qo'yish yaxshi. |
 | 6 | **Hisobni o'chirish** | 5.1.1(v) | ✅ Profil → Hisob → Hisobni o'chirish; 30 kunlik kutish siyosatda yozilgan | Hech narsa. |
@@ -581,6 +584,12 @@ Reporting and blocking: in a conversation, tap the other person's message to
 report it, or block the conversation with the button at the top of the
 screen. Vacancies can be reported from the vacancy screen. Reports are
 reviewed by our moderators.
+
+Sample data: both review accounts belong to a separate sample data set. The
+candidate has applied to a vacancy, is at the interview stage and has a
+conversation with the employer; the employer has a published vacancy with
+applicants. Real users never see the sample data, and the review accounts do
+not see real users.
 
 Interface languages: Uzbek (Latin and Cyrillic), Russian, English.
 

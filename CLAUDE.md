@@ -206,6 +206,15 @@ device. See `test/core/design/semantics_test.dart`.
   allocate to a person, which is what makes publishing their codes safe. This
   paragraph previously said a test account needs a phone that can receive a
   message; that was true for three days.
+  **The number was safe; the access was not, until 2026-11-29.** A published
+  code opened a verified demo employer, who could spend seeded Coins on real
+  candidates' phones, and the demo *administrator*, who sees every real account
+  and identity document. Now a demo account sees only demo content and a real
+  account only real content (backend `src/infra/phone/demo-sandbox.ts`), which
+  is also what lets production carry the full demo world for App Review; and
+  the demo administrator's code is refused unless `DEMO_ADMIN_ENABLED`, which
+  production does not set. Test administration on production with a real
+  administrator's phone.
 - **Idempotency keys are persisted, not regenerated per attempt** (§12.4, BR-07).
 - **User-entered content is never translated** (§2.4).
 
