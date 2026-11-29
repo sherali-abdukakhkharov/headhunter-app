@@ -327,7 +327,7 @@ metadata tiliga bog'liq emas.
 | **Promotional text** | 170 | Istalgan vaqtda reviewsiz o'zgartiriladi. Masalan: yangi vakansiyalar, mavsumiy ishlar. |
 | **Description** | 4000 | [PLAY_STORE.md](PLAY_STORE.md#full-description-uz-latn)'dagi to'liq tavsif (en, ru). Unda "Android", "Google Play" so'zlari **bo'lmasligi** kerak — tekshirildi, yo'q. |
 | **Keywords** | 100 (vergul bilan, bo'shliqsiz) | en: `job,jobs,vacancy,hiring,resume,cv,career,work,employer,uzbekistan,tashkent` · ru: `работа,вакансии,резюме,найм,ташкент,узбекистан,подработка` |
-| **Support URL** | majburiy | **Hozir mos sahifa yo'q** — 8-bo'lim, 7-band. |
+| **Support URL** | majburiy | `https://hh.qitmir.uz/support` — `pnpm api:up` dan keyin (8-bo'lim, 8-band) |
 | **Marketing URL** | ixtiyoriy | bo'sh qoldirish mumkin |
 | **Privacy Policy URL** | majburiy | `https://hh.qitmir.uz/privacy` |
 | **Copyright** | | `2026 <Ism Familiya>` |
@@ -470,15 +470,15 @@ qotirilgan.
 
 **Qolgan ishlar:**
 
-8. **Support sahifasi:** App Store **Support URL** talab qiladi. Backend'da
-   faqat `/privacy` va `/account/delete` bor. `https://hh.qitmir.uz/support`
-   ni xuddi shu `legal` moduli orqali qo'shish kerak (aloqa email'i, hisobni
-   o'chirish havolasi; `?lang=uz|ru|en`).
-9. **Maxfiylik siyosati matni "Android ilovasi" va "Android fayl tanlagichi"
-   deydi.** Uni "Android va iOS ilovasi", "tizim fayl tanlagichi" ga
-   o'zgartirish va xizmat ko'rsatuvchilarga **Apple Push Notification service**
-   ni qo'shish kerak: `headhunter-backend/docs/legal/*.md` → `pnpm legal:build`
-   → deploy. Mazmun o'zgargani uchun **advokat ko'radi**.
+8. **Support sahifasi — yozildi, 2026-11-29** (backend `ee72b63`):
+   `https://hh.qitmir.uz/support` (`?lang=uz|ru|en`) — yordam olish, kirish,
+   shikoyat va bloklash, hisobni o'chirish, maxfiylik. Kompaniya sayti ham
+   `/support` ni unga yo'naltiradi. **`pnpm api:up` dan keyin jonli bo'ladi.**
+9. **Maxfiylik siyosati — tuzatildi, 2026-11-29** (o'sha commit): endi
+   "Android va iPhone ilovasi", "telefonning fayl tanlagichi" deydi va xizmat
+   ko'rsatuvchilarda **Apple Push Notification service** bor; kuchga kirish
+   sanasi 29-noyabr. Uch tilda. **Advokat hali ko'rmagan** —
+   `PRIVACY_POLICY_BRIEF.md` boshida unga izoh qoldirildi.
 10. **Apple'ning yuklashdan keyingi xatlari:** ITMS-90683 (permission matni
     yetishmaydi) yoki ITMS-91053 (privacy manifest yetishmaydi) kelsa — aynan
     nomlangan kalitni qo'shish. **Bu 2026-11-27 da bo'ldi:** build 47
@@ -537,12 +537,12 @@ dan davom etadi.
 |---|---|---|---|---|
 | 1 | **"Top up" tugmasi "Payme va CLICK bilan keladi" degan edi** | 3.1.1 (tashqi to'lovga yo'naltirish), 2.1 (tugallanmagan funksiya) | ✅ **Hal qilindi, 2026-11-27 (owner qarori):** matn endi faqat "To'ldirish hozircha mavjud emas" deydi — to'rt variantda, ikkala platformada | Hech narsa. Build 49 dan boshlab. |
 | 2 | **Coin sotuvi** | 3.1.1 | Hozir sotuv yo'q, Coin faqat bepul ro'yxatdan o'tish bonusi | Launch'ni bloklamaydi. Sotuv boshlansa iOS'da **faqat In-App Purchase** (Payme/CLICK emas). Apple Small Business Program'da komissiya 15%. Buning uchun Paid Apps shartnomasi, bank hisobi (USD/SWIFT) va soliq formasi kerak bo'ladi. |
-| 3 | **Bo'sh ilova** | 2.1, 4.2 | Play launch'ida demo ma'lumot o'chirilgan, feed bo'sh edi | Yuborish kuni production'da **real faol vakansiyalar** borligini tekshiring. Bo'sh lenta reviewer'ga "ishlamaydigan ilova" bo'lib ko'rinadi. |
+| 3 | **Bo'sh ilova** | 2.1, 4.2 | Play launch'ida demo ma'lumot o'chirilgan, feed bo'sh edi. **2026-11-27 da tasdiqlandi:** `011000001` bilan production'da Recommended lentasi "Nothing here yet" ko'rsatdi | Yuborish kuni production'da **real faol vakansiyalar** borligini tekshiring. Bo'sh lenta reviewer'ga "ishlamaydigan ilova" bo'lib ko'rinadi. |
 | 4 | **Server o'chiq bo'lsa** | 2.1 | API bitta Windows mashinada, Cloudflare tunnel orqali | Review paytida (1–3 kun) `https://hh.qitmir.uz/health` `ok` bo'lishi shart. |
 | 5 | **Foydalanuvchi kontenti** | 1.2 | ✅ xabar va vakansiyaga shikoyat, ✅ bloklash, ✅ moderatsiya, ✅ aloqa email'i | Apple ba'zan "foydalanuvchilar haqoratli kontentga **nol tolerantlik** shartini qabul qilishi kerak" deb talab qiladi. Ilovada foydalanish shartlari (ToS) yo'q. Rad etilsa — qisqa shartlar sahifasi va rozilik oynasida havola. Advokat bilan oldindan tayyorlab qo'yish yaxshi. |
 | 6 | **Hisobni o'chirish** | 5.1.1(v) | ✅ Profil → Hisob → Hisobni o'chirish; 30 kunlik kutish siyosatda yozilgan | Hech narsa. |
-| 7 | **Android'ni eslatish** | 2.3.10 | Maxfiylik siyosati "Android ilovasi" deydi | 8-bo'lim, 8-band. |
-| 8 | **Support URL** | 1.5 | Yo'q | 8-bo'lim, 7-band. |
+| 7 | **Android'ni eslatish** | 2.3.10 | ✅ Siyosat endi "Android va iPhone" deydi (2026-11-29) | Deploy: `pnpm api:up`. 8-bo'lim, 9-band. |
+| 8 | **Support URL** | 1.5 | ✅ `/support` yozildi (2026-11-29) | Deploy: `pnpm api:up`. 8-bo'lim, 8-band. |
 
 ### 10.2 Versiya sahifasi
 
@@ -679,6 +679,6 @@ xabarlar bor — transfer oldidan Apple Developer Support'dan tasdiqlab oling.
 - [x] CI: kompilyatsiya tekshiruvi va imzolangan build → TestFlight
 - [x] Birinchi `ios-build.yml` — 2026-11-26 da yashil (Xcode 26.6)
 - [x] Birinchi imzolangan build → App Store Connect — 2026-11-27, `1.36.0 (47)`
-- [ ] `/support` sahifasi (backend)
-- [ ] Maxfiylik siyosatiga iOS (advokat ko'rgandan keyin)
+- [x] `/support` sahifasi (backend `ee72b63`, 2026-11-29; jonli — `pnpm api:up` dan keyin)
+- [x] Maxfiylik siyosatiga iOS (o'sha commit; advokat keyin ko'radi)
 - [ ] TestFlight QA, skrinshotlar (skrinshotlar tayyor, 2026-11-27 — 7.3)
