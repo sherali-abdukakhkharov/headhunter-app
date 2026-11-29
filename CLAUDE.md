@@ -538,8 +538,8 @@ an iPhone**. `test/ios_project_test.dart` pins what can be pinned from Dart:
   never production, which has had only the reviewer accounts since 2026-10-08
   and so shows empty screens. `tool/fake_telegram.mjs` stands in for the file
   store. `flutter_driver` is the SDK package and registers no plugin.
-  Dispatch needs the workflow on main; until then, push a branch named
-  `ios-screenshots`.
+  Run it from the Actions tab; a change to it or to `test_driver/` is tried
+  first by pushing a branch named `ios-screenshots`, which runs it too.
 - iOS cannot be built on the Windows machine. A macOS runner is the only check —
   say plainly in a commit what it did not compile.
 - Keep Dart cross-platform, as before. No Android-only concessions in `lib/`.
