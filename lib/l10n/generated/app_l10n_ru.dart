@@ -3553,4 +3553,94 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get adminUserSearchNoEmployerProfile => 'Работодатель без профиля';
+
+  @override
+  String get updateRequiredTitle => 'Обновите JobBridge, чтобы продолжить';
+
+  @override
+  String updateRequiredBody(String store) {
+    return 'Эта версия больше не поддерживается. Установите обновление через $store — это займёт минуту, ваш аккаунт и данные сохранятся.';
+  }
+
+  @override
+  String updateRequiredVersion(String version) {
+    return 'Нужна версия $version или новее.';
+  }
+
+  @override
+  String get updateAction => 'Обновить';
+
+  @override
+  String get updateLater => 'Позже';
+
+  @override
+  String get updateOptionalTitle => 'Вышла новая версия';
+
+  @override
+  String updateOptionalBody(String version, String store) {
+    return 'JobBridge $version уже доступна в $store.';
+  }
+
+  @override
+  String updateNoStore(String store) {
+    return 'Не удалось открыть $store на этом устройстве. Откройте его сами и обновите JobBridge.';
+  }
+
+  @override
+  String get adminAppVersionsTitle => 'Версии приложения';
+
+  @override
+  String get adminAppVersionsBody =>
+      'Указывайте версию только после того, как магазин её опубликовал. Пользователям старых версий предлагается обновление; версии ниже обязательного минимума не смогут пользоваться приложением, пока не обновятся.';
+
+  @override
+  String get adminAppVersionsLatest => 'Последняя версия в магазине';
+
+  @override
+  String get adminAppVersionsLatestHelp =>
+      'Всем более старым версиям предлагается обновление, его можно отложить.';
+
+  @override
+  String get adminAppVersionsMinimum => 'Обязательный минимум';
+
+  @override
+  String get adminAppVersionsMinimumHelp =>
+      'Любая версия ниже этой должна обновиться, прежде чем ей можно будет пользоваться. Оставьте пустым, чтобы никого не принуждать.';
+
+  @override
+  String get adminAppVersionsInvalid => 'Укажите версию в виде 1.38.0.';
+
+  @override
+  String get adminAppVersionsNeedsLatest => 'Сначала укажите последнюю версию.';
+
+  @override
+  String get adminAppVersionsAboveLatest =>
+      'Не может быть выше последней версии.';
+
+  @override
+  String get adminAppVersionsSaved => 'Сохранено.';
+
+  @override
+  String adminAppVersionsConfirmTitle(String version) {
+    return 'Сделать $version обязательной?';
+  }
+
+  @override
+  String adminAppVersionsConfirmBody(
+    String platform,
+    String version,
+    String store,
+  ) {
+    return 'Все пользователи $platform со старой версией будут заблокированы до обновления — включая вас, если ваш телефон среди них. Убедитесь, что версия $version уже опубликована в $store, иначе никто не сможет обновиться.';
+  }
+
+  @override
+  String get adminAppVersionsConfirm => 'Сделать обязательной';
+
+  @override
+  String get adminAuditAppVersionsChanged =>
+      'Изменена политика обновлений приложения';
+
+  @override
+  String get adminAuditPricingChanged => 'Изменены цены';
 }

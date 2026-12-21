@@ -3510,6 +3510,97 @@ class AppL10nUz extends AppL10n {
 
   @override
   String get adminUserSearchNoEmployerProfile => 'Profilsiz ish beruvchi';
+
+  @override
+  String get updateRequiredTitle => 'Davom etish uchun JobBridge’ni yangilang';
+
+  @override
+  String updateRequiredBody(String store) {
+    return 'Bu versiya endi qo‘llab-quvvatlanmaydi. Yangilanishni $store orqali o‘rnating — bir daqiqa vaqt oladi, akkauntingiz va ma’lumotlaringiz o‘zgarmaydi.';
+  }
+
+  @override
+  String updateRequiredVersion(String version) {
+    return '$version yoki undan yangi versiya kerak.';
+  }
+
+  @override
+  String get updateAction => 'Yangilash';
+
+  @override
+  String get updateLater => 'Keyinroq';
+
+  @override
+  String get updateOptionalTitle => 'Yangi versiya chiqdi';
+
+  @override
+  String updateOptionalBody(String version, String store) {
+    return '$store orqali JobBridge $version versiyasini oʻrnatishingiz mumkin.';
+  }
+
+  @override
+  String updateNoStore(String store) {
+    return 'Bu qurilmada $store ochilmadi. Uni oʻzingiz oching va JobBridge’ni yangilang.';
+  }
+
+  @override
+  String get adminAppVersionsTitle => 'Ilova versiyalari';
+
+  @override
+  String get adminAppVersionsBody =>
+      'Versiyani faqat doʻkon uni chiqargandan keyin kiriting. Eski versiyadagilarga yangilash taklif qilinadi; majburiy minimumdan past versiyadagilar yangilamaguncha ilovadan foydalana olmaydi.';
+
+  @override
+  String get adminAppVersionsLatest => 'Doʻkondagi eng soʻnggi versiya';
+
+  @override
+  String get adminAppVersionsLatestHelp =>
+      'Undan eski har bir versiyaga yangilash taklif qilinadi, uni keyinga qoldirish mumkin.';
+
+  @override
+  String get adminAppVersionsMinimum => 'Majburiy minimal versiya';
+
+  @override
+  String get adminAppVersionsMinimumHelp =>
+      'Bundan past har bir versiya yangilanmaguncha ishlamaydi. Hech kimni majburlamaslik uchun boʻsh qoldiring.';
+
+  @override
+  String get adminAppVersionsInvalid => 'Versiyani 1.38.0 koʻrinishida yozing.';
+
+  @override
+  String get adminAppVersionsNeedsLatest =>
+      'Avval eng soʻnggi versiyani kiriting.';
+
+  @override
+  String get adminAppVersionsAboveLatest =>
+      'Eng soʻnggi versiyadan yuqori boʻlishi mumkin emas.';
+
+  @override
+  String get adminAppVersionsSaved => 'Saqlandi.';
+
+  @override
+  String adminAppVersionsConfirmTitle(String version) {
+    return '$version majburiy qilinsinmi?';
+  }
+
+  @override
+  String adminAppVersionsConfirmBody(
+    String platform,
+    String version,
+    String store,
+  ) {
+    return '$platform qurilmalaridagi eski versiyali har bir foydalanuvchi yangilamaguncha bloklanadi — telefoningiz ham shular orasida boʻlsa, siz ham. $version $store doʻkonida allaqachon chiqqaniga ishonch hosil qiling, aks holda hech kim yangilay olmaydi.';
+  }
+
+  @override
+  String get adminAppVersionsConfirm => 'Majburiy qilish';
+
+  @override
+  String get adminAuditAppVersionsChanged =>
+      'Ilova yangilanish siyosati oʻzgartirildi';
+
+  @override
+  String get adminAuditPricingChanged => 'Narxlar oʻzgartirildi';
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -6998,6 +7089,97 @@ class AppL10nUzCyrl extends AppL10nUz {
 
   @override
   String get adminUserSearchNoEmployerProfile => 'Профилсиз иш берувчи';
+
+  @override
+  String get updateRequiredTitle => 'Давом этиш учун JobBridge’ни янгиланг';
+
+  @override
+  String updateRequiredBody(String store) {
+    return 'Бу версия энди қўллаб-қувватланмайди. Янгиланишни $store орқали ўрнатинг — бир дақиқа вақт олади, аккаунтингиз ва маълумотларингиз ўзгармайди.';
+  }
+
+  @override
+  String updateRequiredVersion(String version) {
+    return '$version ёки ундан янги версия керак.';
+  }
+
+  @override
+  String get updateAction => 'Янгилаш';
+
+  @override
+  String get updateLater => 'Кейинроқ';
+
+  @override
+  String get updateOptionalTitle => 'Янги версия чиқди';
+
+  @override
+  String updateOptionalBody(String version, String store) {
+    return '$store орқали JobBridge $version версиясини ўрнатишингиз мумкин.';
+  }
+
+  @override
+  String updateNoStore(String store) {
+    return 'Бу қурилмада $store очилмади. Уни ўзингиз очинг ва JobBridge’ни янгиланг.';
+  }
+
+  @override
+  String get adminAppVersionsTitle => 'Илова версиялари';
+
+  @override
+  String get adminAppVersionsBody =>
+      'Версияни фақат дўкон уни чиқаргандан кейин киритинг. Эски версиядагиларга янгилаш таклиф қилинади; мажбурий минимумдан паст версиядагилар янгиламагунча иловадан фойдалана олмайди.';
+
+  @override
+  String get adminAppVersionsLatest => 'Дўкондаги энг сўнгги версия';
+
+  @override
+  String get adminAppVersionsLatestHelp =>
+      'Ундан эски ҳар бир версияга янгилаш таклиф қилинади, уни кейинга қолдириш мумкин.';
+
+  @override
+  String get adminAppVersionsMinimum => 'Мажбурий минимал версия';
+
+  @override
+  String get adminAppVersionsMinimumHelp =>
+      'Бундан паст ҳар бир версия янгиланмагунча ишламайди. Ҳеч кимни мажбурламаслик учун бўш қолдиринг.';
+
+  @override
+  String get adminAppVersionsInvalid => 'Версияни 1.38.0 кўринишида ёзинг.';
+
+  @override
+  String get adminAppVersionsNeedsLatest =>
+      'Аввал энг сўнгги версияни киритинг.';
+
+  @override
+  String get adminAppVersionsAboveLatest =>
+      'Энг сўнгги версиядан юқори бўлиши мумкин эмас.';
+
+  @override
+  String get adminAppVersionsSaved => 'Сақланди.';
+
+  @override
+  String adminAppVersionsConfirmTitle(String version) {
+    return '$version мажбурий қилинсинми?';
+  }
+
+  @override
+  String adminAppVersionsConfirmBody(
+    String platform,
+    String version,
+    String store,
+  ) {
+    return '$platform қурилмаларидаги эски версияли ҳар бир фойдаланувчи янгиламагунча блокланади — телефонингиз ҳам шулар орасида бўлса, сиз ҳам. $version $store дўконида аллақачон чиққанига ишонч ҳосил қилинг, акс ҳолда ҳеч ким янгилай олмайди.';
+  }
+
+  @override
+  String get adminAppVersionsConfirm => 'Мажбурий қилиш';
+
+  @override
+  String get adminAuditAppVersionsChanged =>
+      'Илова янгиланиш сиёсати ўзгартирилди';
+
+  @override
+  String get adminAuditPricingChanged => 'Нархлар ўзгартирилди';
 }
 
 /// The translations for Uzbek, using the Latin script (`uz_Latn`).
@@ -10506,4 +10688,95 @@ class AppL10nUzLatn extends AppL10nUz {
 
   @override
   String get adminUserSearchNoEmployerProfile => 'Profilsiz ish beruvchi';
+
+  @override
+  String get updateRequiredTitle => 'Davom etish uchun JobBridge’ni yangilang';
+
+  @override
+  String updateRequiredBody(String store) {
+    return 'Bu versiya endi qo‘llab-quvvatlanmaydi. Yangilanishni $store orqali o‘rnating — bir daqiqa vaqt oladi, akkauntingiz va ma’lumotlaringiz o‘zgarmaydi.';
+  }
+
+  @override
+  String updateRequiredVersion(String version) {
+    return '$version yoki undan yangi versiya kerak.';
+  }
+
+  @override
+  String get updateAction => 'Yangilash';
+
+  @override
+  String get updateLater => 'Keyinroq';
+
+  @override
+  String get updateOptionalTitle => 'Yangi versiya chiqdi';
+
+  @override
+  String updateOptionalBody(String version, String store) {
+    return '$store orqali JobBridge $version versiyasini oʻrnatishingiz mumkin.';
+  }
+
+  @override
+  String updateNoStore(String store) {
+    return 'Bu qurilmada $store ochilmadi. Uni oʻzingiz oching va JobBridge’ni yangilang.';
+  }
+
+  @override
+  String get adminAppVersionsTitle => 'Ilova versiyalari';
+
+  @override
+  String get adminAppVersionsBody =>
+      'Versiyani faqat doʻkon uni chiqargandan keyin kiriting. Eski versiyadagilarga yangilash taklif qilinadi; majburiy minimumdan past versiyadagilar yangilamaguncha ilovadan foydalana olmaydi.';
+
+  @override
+  String get adminAppVersionsLatest => 'Doʻkondagi eng soʻnggi versiya';
+
+  @override
+  String get adminAppVersionsLatestHelp =>
+      'Undan eski har bir versiyaga yangilash taklif qilinadi, uni keyinga qoldirish mumkin.';
+
+  @override
+  String get adminAppVersionsMinimum => 'Majburiy minimal versiya';
+
+  @override
+  String get adminAppVersionsMinimumHelp =>
+      'Bundan past har bir versiya yangilanmaguncha ishlamaydi. Hech kimni majburlamaslik uchun boʻsh qoldiring.';
+
+  @override
+  String get adminAppVersionsInvalid => 'Versiyani 1.38.0 koʻrinishida yozing.';
+
+  @override
+  String get adminAppVersionsNeedsLatest =>
+      'Avval eng soʻnggi versiyani kiriting.';
+
+  @override
+  String get adminAppVersionsAboveLatest =>
+      'Eng soʻnggi versiyadan yuqori boʻlishi mumkin emas.';
+
+  @override
+  String get adminAppVersionsSaved => 'Saqlandi.';
+
+  @override
+  String adminAppVersionsConfirmTitle(String version) {
+    return '$version majburiy qilinsinmi?';
+  }
+
+  @override
+  String adminAppVersionsConfirmBody(
+    String platform,
+    String version,
+    String store,
+  ) {
+    return '$platform qurilmalaridagi eski versiyali har bir foydalanuvchi yangilamaguncha bloklanadi — telefoningiz ham shular orasida boʻlsa, siz ham. $version $store doʻkonida allaqachon chiqqaniga ishonch hosil qiling, aks holda hech kim yangilay olmaydi.';
+  }
+
+  @override
+  String get adminAppVersionsConfirm => 'Majburiy qilish';
+
+  @override
+  String get adminAuditAppVersionsChanged =>
+      'Ilova yangilanish siyosati oʻzgartirildi';
+
+  @override
+  String get adminAuditPricingChanged => 'Narxlar oʻzgartirildi';
 }

@@ -253,6 +253,14 @@ abstract final class Routes {
   /// detail route's `:userId` as well as reading as somebody's own.
   static const adminPricing = '$adminUsers/pricing';
 
+  /// The required / optional update policy, per store (docs/APP_UPDATES.md).
+  ///
+  /// **The same ordering trap as [adminPricing]**: `:id` would match the
+  /// literal `app-versions` too, so this must be registered before it in
+  /// `app_router.dart`. Under the users tab for the reason the prices are: the
+  /// shell is capped at five destinations and all five are spoken for.
+  static const adminAppVersions = '$adminUsers/app-versions';
+
   /// One employer's wallet and its ledger.
   static String adminWalletFor(String userId) => '$adminWallets/$userId';
 

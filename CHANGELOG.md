@@ -17,6 +17,31 @@ Both rules are now enforced by `release-apk.yml`, which refuses to build when th
 tag and this file disagree. They had been documented in three places and broken in
 three releases out of four.
 
+## 1.38.0+51 — 2026-12-21
+
+### Added
+
+- **Required and optional updates** (owner direction, 2026-12-21;
+  [docs/APP_UPDATES.md](docs/APP_UPDATES.md)). At launch and on returning to the
+  foreground the app asks `GET /app/update` whether its version must, may or need
+  not update. *Optional* puts a bar under the app — "A new version is available",
+  **Update** and **Later**, offered once per version. *Required* replaces the app
+  with one screen and a button to the store, signed in or not, in every role. A
+  failed check never blocks; a build already blocked stays blocked through one.
+  The policy is two versions per store, set by an administrator under Users →
+  **App versions**, with a confirmation before a minimum is set. Backend: the
+  public check, `GET`/`PUT /admin/app-versions` and the
+  `platform.app_versions_changed` audit action. **This is the first build that
+  carries the check** — 1.37.0 and earlier never see either surface.
+- The audit log now words `platform.pricing_changed`, which it showed as the raw
+  code since §10.5's pricing screen shipped.
+
+### iOS
+
+- `NSLocationWhenInUseUsageDescription` in `Info.plist`. Build 50's upload was
+  delivered with ITMS-90683 naming it; build 47's had called it advisory. The app
+  never reads location, and the string says so.
+
 ## 1.37.0+50 — 2026-12-21
 
 Builds 48 and 49 were iOS-only re-uploads of 1.36.0 for App Store review.

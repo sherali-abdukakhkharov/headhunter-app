@@ -6070,6 +6070,148 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'No employer profile'**
   String get adminUserSearchNoEmployerProfile;
+
+  /// Required update screen heading (docs/APP_UPDATES.md). Shown instead of the whole app.
+  ///
+  /// In en, this message translates to:
+  /// **'Update JobBridge to continue'**
+  String get updateRequiredTitle;
+
+  /// Required update body. {store} is "Google Play" or "App Store", a proper noun.
+  ///
+  /// In en, this message translates to:
+  /// **'This version is no longer supported. Install the update from {store} — it takes a minute, and your account and data stay as they are.'**
+  String updateRequiredBody(String store);
+
+  /// The minimum version, under the required update body.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} or newer is needed.'**
+  String updateRequiredVersion(String version);
+
+  /// Opens the store listing to install the update.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get updateAction;
+
+  /// Dismisses an optional update offer; it is not offered again for the same version.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateLater;
+
+  /// Optional update bar heading.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version is available'**
+  String get updateOptionalTitle;
+
+  /// Optional update bar body.
+  ///
+  /// In en, this message translates to:
+  /// **'JobBridge {version} is in {store}.'**
+  String updateOptionalBody(String version, String store);
+
+  /// Nothing on the device could open the store link.
+  ///
+  /// In en, this message translates to:
+  /// **'{store} could not be opened on this device. Open it yourself and update JobBridge.'**
+  String updateNoStore(String store);
+
+  /// Administrator screen for the required / optional update policy, per store.
+  ///
+  /// In en, this message translates to:
+  /// **'App versions'**
+  String get adminAppVersionsTitle;
+
+  /// The rule the whole screen rests on.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a version only once that store has published it. Users on an older version are offered the update; users below the required minimum cannot use the app until they update.'**
+  String get adminAppVersionsBody;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest version in the store'**
+  String get adminAppVersionsLatest;
+
+  /// Under the latest-version field.
+  ///
+  /// In en, this message translates to:
+  /// **'Every older version is offered the update, and may skip it.'**
+  String get adminAppVersionsLatestHelp;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Required minimum'**
+  String get adminAppVersionsMinimum;
+
+  /// Under the minimum-version field.
+  ///
+  /// In en, this message translates to:
+  /// **'Every version below this must update before it can be used. Leave empty to force nobody.'**
+  String get adminAppVersionsMinimumHelp;
+
+  /// Field error: not three numbers separated by dots.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the version as 1.38.0.'**
+  String get adminAppVersionsInvalid;
+
+  /// Field error: a minimum with no latest version.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the latest version first.'**
+  String get adminAppVersionsNeedsLatest;
+
+  /// Field error: the minimum is above the latest.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot be above the latest version.'**
+  String get adminAppVersionsAboveLatest;
+
+  /// Snackbar after a policy is saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get adminAppVersionsSaved;
+
+  /// Confirmation before a minimum is set or raised.
+  ///
+  /// In en, this message translates to:
+  /// **'Make {version} required?'**
+  String adminAppVersionsConfirmTitle(String version);
+
+  /// {platform} is "Android" or "iOS", {store} "Google Play" or "App Store" — proper nouns.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone on {platform} with an older version will be blocked until they update — including you, if your phone is one of them. Make sure {version} is already published in {store}, or nobody will be able to update.'**
+  String adminAppVersionsConfirmBody(
+    String platform,
+    String version,
+    String store,
+  );
+
+  /// The confirming verb on that dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Make required'**
+  String get adminAppVersionsConfirm;
+
+  /// Audit log row for platform.app_versions_changed.
+  ///
+  /// In en, this message translates to:
+  /// **'App update policy changed'**
+  String get adminAuditAppVersionsChanged;
+
+  /// Audit log row for platform.pricing_changed (§10.5).
+  ///
+  /// In en, this message translates to:
+  /// **'Prices changed'**
+  String get adminAuditPricingChanged;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

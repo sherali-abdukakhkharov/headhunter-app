@@ -4423,5 +4423,136 @@
   "adminUserSearchNoEmployerProfile": "No employer profile",
   "@adminUserSearchNoEmployerProfile": {
     "description": "User search filter chip: holds the employer role, never saved the employer form."
+  },
+  "updateRequiredTitle": "Update JobBridge to continue",
+  "@updateRequiredTitle": {
+    "description": "Required update screen heading (docs/APP_UPDATES.md). Shown instead of the whole app."
+  },
+  "updateRequiredBody": "This version is no longer supported. Install the update from {store} — it takes a minute, and your account and data stay as they are.",
+  "@updateRequiredBody": {
+    "description": "Required update body. {store} is \"Google Play\" or \"App Store\", a proper noun.",
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "updateRequiredVersion": "Version {version} or newer is needed.",
+  "@updateRequiredVersion": {
+    "description": "The minimum version, under the required update body.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateAction": "Update",
+  "@updateAction": {
+    "description": "Opens the store listing to install the update."
+  },
+  "updateLater": "Later",
+  "@updateLater": {
+    "description": "Dismisses an optional update offer; it is not offered again for the same version."
+  },
+  "updateOptionalTitle": "A new version is available",
+  "@updateOptionalTitle": {
+    "description": "Optional update bar heading."
+  },
+  "updateOptionalBody": "JobBridge {version} is in {store}.",
+  "@updateOptionalBody": {
+    "description": "Optional update bar body.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "updateNoStore": "{store} could not be opened on this device. Open it yourself and update JobBridge.",
+  "@updateNoStore": {
+    "description": "Nothing on the device could open the store link.",
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "adminAppVersionsTitle": "App versions",
+  "@adminAppVersionsTitle": {
+    "description": "Administrator screen for the required / optional update policy, per store."
+  },
+  "adminAppVersionsBody": "Set a version only once that store has published it. Users on an older version are offered the update; users below the required minimum cannot use the app until they update.",
+  "@adminAppVersionsBody": {
+    "description": "The rule the whole screen rests on."
+  },
+  "adminAppVersionsLatest": "Latest version in the store",
+  "@adminAppVersionsLatest": {
+    "description": "Field label."
+  },
+  "adminAppVersionsLatestHelp": "Every older version is offered the update, and may skip it.",
+  "@adminAppVersionsLatestHelp": {
+    "description": "Under the latest-version field."
+  },
+  "adminAppVersionsMinimum": "Required minimum",
+  "@adminAppVersionsMinimum": {
+    "description": "Field label."
+  },
+  "adminAppVersionsMinimumHelp": "Every version below this must update before it can be used. Leave empty to force nobody.",
+  "@adminAppVersionsMinimumHelp": {
+    "description": "Under the minimum-version field."
+  },
+  "adminAppVersionsInvalid": "Write the version as 1.38.0.",
+  "@adminAppVersionsInvalid": {
+    "description": "Field error: not three numbers separated by dots."
+  },
+  "adminAppVersionsNeedsLatest": "Set the latest version first.",
+  "@adminAppVersionsNeedsLatest": {
+    "description": "Field error: a minimum with no latest version."
+  },
+  "adminAppVersionsAboveLatest": "Cannot be above the latest version.",
+  "@adminAppVersionsAboveLatest": {
+    "description": "Field error: the minimum is above the latest."
+  },
+  "adminAppVersionsSaved": "Saved.",
+  "@adminAppVersionsSaved": {
+    "description": "Snackbar after a policy is saved."
+  },
+  "adminAppVersionsConfirmTitle": "Make {version} required?",
+  "@adminAppVersionsConfirmTitle": {
+    "description": "Confirmation before a minimum is set or raised.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "adminAppVersionsConfirmBody": "Everyone on {platform} with an older version will be blocked until they update — including you, if your phone is one of them. Make sure {version} is already published in {store}, or nobody will be able to update.",
+  "@adminAppVersionsConfirmBody": {
+    "description": "{platform} is \"Android\" or \"iOS\", {store} \"Google Play\" or \"App Store\" — proper nouns.",
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      },
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "adminAppVersionsConfirm": "Make required",
+  "@adminAppVersionsConfirm": {
+    "description": "The confirming verb on that dialog."
+  },
+  "adminAuditAppVersionsChanged": "App update policy changed",
+  "@adminAuditAppVersionsChanged": {
+    "description": "Audit log row for platform.app_versions_changed."
+  },
+  "adminAuditPricingChanged": "Prices changed",
+  "@adminAuditPricingChanged": {
+    "description": "Audit log row for platform.pricing_changed (§10.5)."
   }
 }

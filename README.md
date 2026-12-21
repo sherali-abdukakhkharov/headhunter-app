@@ -85,6 +85,13 @@ before building anything, because three of the first four releases were tagged
 without the bump and published an APK reporting an earlier version. A mismatch
 now costs twenty seconds and no artifact.
 
+**The last step is the update policy, once each store has published.** Every
+release is either optional or required: in the app, as an administrator, Users →
+**App versions**, set that store's *latest* version (and the *required minimum*,
+only if the release must be forced). Never before the store has it. The whole
+procedure, and how to undo a required update, is in
+[docs/APP_UPDATES.md](docs/APP_UPDATES.md).
+
 ## Prerequisites
 
 Already installed on this machine:

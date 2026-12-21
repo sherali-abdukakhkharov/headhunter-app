@@ -183,6 +183,11 @@ class _UserSearchScreenState extends ConsumerState<UserSearchScreen> {
                     onPressed: () =>
                         GoRouter.of(context).go(Routes.adminWallets),
                   ),
+                  HhButton.text(
+                    label: l10n.adminAppVersionsTitle,
+                    onPressed: () =>
+                        GoRouter.of(context).go(Routes.adminAppVersions),
+                  ),
                 ],
               ),
             ),

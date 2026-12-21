@@ -103,9 +103,13 @@ void main() {
       // picker, so Apple requires them although the app never asks for
       // either permission. The refusal arrives by e-mail an hour after an
       // upload that reported success, so it is cheaper to pin it here.
+      //
+      // The location one was advisory on build 47 and named again on build
+      // 50 (2026-12-21); it is pinned so it cannot become the next refusal.
       for (final key in [
         'NSCameraUsageDescription',
         'NSPhotoLibraryUsageDescription',
+        'NSLocationWhenInUseUsageDescription',
       ]) {
         expect(_plistValue(infoPlist, key), isNotNull, reason: key);
         expect(_plistValue(infoPlist, key), isNotEmpty, reason: key);

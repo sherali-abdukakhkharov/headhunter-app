@@ -572,3 +572,29 @@ scoped to its conversation and `AttachmentOpener` follows it verbatim (§9). To
 of which is a message attachment. The purpose is a dictionary row an admin edits
 at runtime (§10.3), so inventing a code here would be the client inventing
 server data. See TODO.md for the ask.
+
+## 15. Required and optional updates
+
+Owner direction, 2026-12-21. The procedure for a release is in
+[docs/APP_UPDATES.md](docs/APP_UPDATES.md); the design decisions are these.
+
+**The server decides, the store does not.** `GET /app/update` compares the
+build's version name with two numbers an administrator sets per store — the
+*latest* published version and the *required minimum* — and answers `none`,
+`optional` or `required`. Play's in-app updates API is Android-only, needs a
+plugin that applies the Kotlin Gradle Plugin (§9), and cannot say "required" on
+its own; the App Store has no equivalent.
+
+**The gate is above the Navigator.** `AppUpdateGate` is in `MaterialApp.router`'s
+builder, so a required update replaces every route at once — no redirect rule to
+forget, no deep link round it. The cost is that neither surface can use a
+dialog, a snackbar or a route: there is no Navigator to hold one. The optional
+bar is a sibling below the app in a `Column` whose shape never changes, because
+swapping the child for a Column when the offer arrives would rebuild the Router
+and lose every screen's state (pinned by a test).
+
+**Failure opens, except for a build already blocked.** Offline, an error, or a
+build that cannot read its own version all mean "carry on"; a build told
+`required` keeps that answer through a failed re-check.
+
+**Only builds from 1.38.0 carry it.** Nothing can force 1.37.0 or earlier.

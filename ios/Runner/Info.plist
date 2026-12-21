@@ -65,12 +65,17 @@
 		behind it would do.
 
 		The same e-mail named NSLocationWhenInUseUsageDescription as advisory,
-		not required. Nothing in the app reads location, so it is not here.
+		not required, and it was left out. Build 50's upload (2026-12-21) named
+		it again, so it is here now, before an advisory becomes a refusal.
+		Nothing in the app reads location and no permission is ever asked for,
+		which is exactly what its string says.
 	-->
 	<key>NSCameraUsageDescription</key>
 	<string>JobBridge uses the camera only when you choose to photograph a document to attach, such as your CV or a certificate.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>JobBridge uses your photos only when you choose one to attach, such as a picture of your CV or a certificate.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>JobBridge does not use your location. iOS asks every app that includes location code to describe it, even when the app never requests it.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

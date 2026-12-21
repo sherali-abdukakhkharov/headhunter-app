@@ -3517,4 +3517,93 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get adminUserSearchNoEmployerProfile => 'No employer profile';
+
+  @override
+  String get updateRequiredTitle => 'Update JobBridge to continue';
+
+  @override
+  String updateRequiredBody(String store) {
+    return 'This version is no longer supported. Install the update from $store — it takes a minute, and your account and data stay as they are.';
+  }
+
+  @override
+  String updateRequiredVersion(String version) {
+    return 'Version $version or newer is needed.';
+  }
+
+  @override
+  String get updateAction => 'Update';
+
+  @override
+  String get updateLater => 'Later';
+
+  @override
+  String get updateOptionalTitle => 'A new version is available';
+
+  @override
+  String updateOptionalBody(String version, String store) {
+    return 'JobBridge $version is in $store.';
+  }
+
+  @override
+  String updateNoStore(String store) {
+    return '$store could not be opened on this device. Open it yourself and update JobBridge.';
+  }
+
+  @override
+  String get adminAppVersionsTitle => 'App versions';
+
+  @override
+  String get adminAppVersionsBody =>
+      'Set a version only once that store has published it. Users on an older version are offered the update; users below the required minimum cannot use the app until they update.';
+
+  @override
+  String get adminAppVersionsLatest => 'Latest version in the store';
+
+  @override
+  String get adminAppVersionsLatestHelp =>
+      'Every older version is offered the update, and may skip it.';
+
+  @override
+  String get adminAppVersionsMinimum => 'Required minimum';
+
+  @override
+  String get adminAppVersionsMinimumHelp =>
+      'Every version below this must update before it can be used. Leave empty to force nobody.';
+
+  @override
+  String get adminAppVersionsInvalid => 'Write the version as 1.38.0.';
+
+  @override
+  String get adminAppVersionsNeedsLatest => 'Set the latest version first.';
+
+  @override
+  String get adminAppVersionsAboveLatest =>
+      'Cannot be above the latest version.';
+
+  @override
+  String get adminAppVersionsSaved => 'Saved.';
+
+  @override
+  String adminAppVersionsConfirmTitle(String version) {
+    return 'Make $version required?';
+  }
+
+  @override
+  String adminAppVersionsConfirmBody(
+    String platform,
+    String version,
+    String store,
+  ) {
+    return 'Everyone on $platform with an older version will be blocked until they update — including you, if your phone is one of them. Make sure $version is already published in $store, or nobody will be able to update.';
+  }
+
+  @override
+  String get adminAppVersionsConfirm => 'Make required';
+
+  @override
+  String get adminAuditAppVersionsChanged => 'App update policy changed';
+
+  @override
+  String get adminAuditPricingChanged => 'Prices changed';
 }

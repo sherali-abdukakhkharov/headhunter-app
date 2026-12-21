@@ -11,6 +11,7 @@ import 'package:jobbridge_app/src/core/l10n/locale_controller.dart';
 import 'package:jobbridge_app/src/core/network/api_exception.dart';
 import 'package:jobbridge_app/src/core/router/app_router.dart';
 import 'package:jobbridge_app/src/features/account/data/locale_sync.dart';
+import 'package:jobbridge_app/src/features/app_update/presentation/app_update_gate.dart';
 import 'package:jobbridge_app/src/features/dictionaries/data/dictionary_providers.dart';
 import 'package:jobbridge_app/src/features/dictionaries/domain/dictionary_type.dart';
 import 'package:jobbridge_app/src/features/notifications/presentation/push_host.dart';
@@ -93,10 +94,14 @@ class JobBridgeApp extends ConsumerWidget {
         // the active interface variant to name the Android notification
         // channel, and `Localizations` is only above this point. It renders its
         // child unchanged and never rebuilds on a session change.
+        //
+        // The update gate (docs/APP_UPDATES.md) sits inside the clamp, so the
+        // blocking screen scales like every other, and above the Navigator,
+        // so a required update stops every route rather than one of them.
         return PushHost(
           child: MediaQuery(
             data: MediaQuery.of(context).copyWith(textScaler: scaler),
-            child: child ?? const SizedBox.shrink(),
+            child: AppUpdateGate(child: child ?? const SizedBox.shrink()),
           ),
         );
       },

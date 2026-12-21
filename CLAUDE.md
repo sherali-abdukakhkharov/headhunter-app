@@ -72,6 +72,7 @@ choose), not for gaps that need typing. The two repos commit separately.
 | [docs/PLAY_STORE.md](docs/PLAY_STORE.md) | The Google Play launch: the account, the legal pages, the listing, signing, the testing tracks, and what must be true of the backend before real users arrive. |
 | [docs/COMPANY_PUBLISHING.md](docs/COMPANY_PUBLISHING.md) | Moving both stores to the client's company: the Play transfer, the App Store enrollment and listing, and what the iOS build is missing. |
 | [docs/APP_STORE.md](docs/APP_STORE.md) | The App Store launch on the owner's **personal** account (2026-11-24), in Uzbek: enrollment, keys, listing, App Privacy, review risks, transfer later. |
+| [docs/APP_UPDATES.md](docs/APP_UPDATES.md) | Required and optional updates: how the check works, and **the last step of every release** — setting the store's version in the admin screen once the store has published it. |
 
 Before implementing anything from the spec, check ARCHITECTURE.md - several
 requirements have already been designed against, and the reasoning is not
@@ -223,6 +224,14 @@ device. See `test/core/design/semantics_test.dart`.
   administrator's phone.
 - **Idempotency keys are persisted, not regenerated per attempt** (§12.4, BR-07).
 - **User-entered content is never translated** (§2.4).
+- **Every release is optional or required, and the app is told so by the
+  server** (owner direction, 2026-12-21; [docs/APP_UPDATES.md](docs/APP_UPDATES.md)).
+  An administrator sets, per store, the *latest* version (older builds get a
+  dismissible "update" bar) and the *required minimum* (older builds are blocked
+  until they update). **Set either only after that store has published the
+  version** — App Review takes days, and a user sent to update to a version the
+  store does not have yet finds no button, or for a required one, a locked app.
+  Only builds from **1.38.0** carry the check; 1.37.0 and earlier ignore it.
 
 ## Local ports
 
