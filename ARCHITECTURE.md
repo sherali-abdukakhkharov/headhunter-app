@@ -4,7 +4,7 @@ Design decisions for the Universal HeadHunter Flutter client, derived from
 [docs/SPEC.md](docs/SPEC.md). Read this before adding a feature; it explains the
 decisions the rest of the app depends on.
 
-Companion API: `d:\Dev\tgbots\headhunter-backend` (NestJS). Its
+Companion API: `D:\Dev\headhunter-backend` (NestJS). Its
 `ARCHITECTURE.md` is the other half of this design - read both when touching the
 contract between them.
 

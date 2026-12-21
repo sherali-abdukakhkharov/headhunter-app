@@ -35,8 +35,14 @@ present.
 
 | Repo | Path | Stack |
 |---|---|---|
-| `headhunter-app` (this repo) | `d:\Dev\tgbots\headhunter-app` | Flutter 3.44.8 / Dart 3.12.2, Riverpod 3, go_router, dio |
-| `headhunter-backend` | `d:\Dev\tgbots\headhunter-backend` | NestJS 11, Kysely, PostgreSQL 18, SWC, Biome + ESLint |
+| `headhunter-app` (this repo) | `D:\Dev\headhunter-app` | Flutter 3.44.8 / Dart 3.12.2, Riverpod 3, go_router, dio |
+| `headhunter-backend` | `D:\Dev\headhunter-backend` | NestJS 11, Kysely, PostgreSQL 18, SWC, Biome + ESLint |
+
+**Production runs from `D:\Dev\headhunter-backend`, branch `feat/m1-auth`**
+(2026-12-21). It ran from a second checkout at `d:\Dev\tgbots\headhunter-backend`
+until then, and `D:\Dev\headhunter-backend` sat on `main` — which stopped at the
+2026-08-07 merge, because every backend commit since is on `feat/m1-auth`. So a
+backend checkout on `main` is months stale; check the branch before reading it.
 
 The backend is reachable from a Claude Code session rooted here via
 `permissions.additionalDirectories` in [.claude/settings.json](.claude/settings.json).
@@ -237,7 +243,7 @@ continuation is a backtick `` ` ``, not `\`. `base64`, `rm`, `cat`, `which` and
 that runs on Linux runners.
 
 ```powershell
-# 1. Backend (from d:\Dev\tgbots\headhunter-backend)
+# 1. Backend (from D:\Dev\headhunter-backend)
 pnpm db:up              # Postgres 18 in Docker on 5435
 pnpm migrate:latest     # apply migrations
 pnpm start:dev          # API on http://localhost:3001

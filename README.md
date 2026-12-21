@@ -10,7 +10,7 @@ repository, the `headhunter-backend` companion and the `hh.qitmir.uz` API host
 keep the old name because that is genuinely what they are called. CLAUDE.md has
 the full list of what did and did not move.
 
-Companion backend: `headhunter-backend` — `d:\Dev\tgbots\headhunter-backend`.
+Companion backend: `headhunter-backend` — `D:\Dev\headhunter-backend`.
 
 ## Download the latest APK
 
