@@ -3404,6 +3404,112 @@ class AppL10nUz extends AppL10n {
   @override
   String get pushChannelDescription =>
       'Arizalaringizga javoblar, takliflar, xabarlar va suhbatlar.';
+
+  @override
+  String get adminUserHistoryRegistered => 'Ro\'yxatdan o\'tdi';
+
+  @override
+  String get adminUserHistoryViaTelegram =>
+      'Telegram orqali ro\'yxatdan o\'tgan';
+
+  @override
+  String get adminUserHistoryTelegramLinked => 'Telegram hisobi ulandi';
+
+  @override
+  String get adminUserEmployerProfile =>
+      'Ish beruvchi profili va vakansiyalari';
+
+  @override
+  String get adminUserCandidateProfile => 'Nomzod anketasi';
+
+  @override
+  String get adminEmployerNoProfileTitle =>
+      'Ish beruvchi profili to\'ldirilmagan';
+
+  @override
+  String get adminEmployerNoProfileBody =>
+      'Bu hisob ish beruvchi rolini tanlagan, lekin kompaniya anketasini saqlamagan. Saqlamaguncha u ish beruvchilar soniga qo\'shilmaydi, tasdiqlashga tushmaydi va vakansiya joylay olmaydi.';
+
+  @override
+  String adminEmployerVerifiedOn(String date) {
+    return '$date da tasdiqlangan';
+  }
+
+  @override
+  String adminEmployerVacancies(int count) {
+    return 'Vakansiyalar ($count)';
+  }
+
+  @override
+  String get adminEmployerNoVacancies =>
+      'Bu ish beruvchi hali birorta ham vakansiya yaratmagan.';
+
+  @override
+  String get adminEmployerNoVacanciesUnverified =>
+      'Hozircha vakansiya yo\'q. Ish beruvchi vakansiyani faqat tasdiqlangandan keyin joylay oladi.';
+
+  @override
+  String adminEmployerVacancyPublished(String date) {
+    return '$date da e\'lon qilingan';
+  }
+
+  @override
+  String adminEmployerVacancyCreated(String date) {
+    return '$date da yaratilgan';
+  }
+
+  @override
+  String adminEmployerVacancyApplications(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ta ariza',
+      zero: 'Ariza yo\'q',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminFieldNotGiven => 'Ko\'rsatilmagan';
+
+  @override
+  String get adminCandidateNotStartedTitle => 'Nomzod anketani to\'ldirmagan';
+
+  @override
+  String get adminCandidateNotStartedBody =>
+      'Hisobda nomzod roli bor, lekin anketa hech qachon saqlanmagan, shuning uchun ish beruvchilar uni qidiruvda topa olmaydi.';
+
+  @override
+  String get adminCandidateIncomplete =>
+      'Majburiy maydonlarning hammasi to\'ldirilmagan, shuning uchun anketa qidiruvda ko\'rinmaydi.';
+
+  @override
+  String get adminCandidateExperience => 'Ish tajribasi';
+
+  @override
+  String get adminCandidateEducation => 'Ta\'lim';
+
+  @override
+  String get adminCandidateNoExperience => 'Ish tajribasi ko\'rsatilmagan.';
+
+  @override
+  String get adminCandidateNoEducation => 'Ta\'lim ko\'rsatilmagan.';
+
+  @override
+  String get adminCandidateNoFiles => 'Fayl yuklanmagan.';
+
+  @override
+  String get adminVacancyNoActions =>
+      'Bu holatdagi vakansiya uchun amal yo\'q.';
+
+  @override
+  String get adminOpenEmployerProfile => 'Profil va vakansiyalar';
+
+  @override
+  String get adminEmployersWithoutProfile => 'Profilsiz yangilar';
+
+  @override
+  String get adminUserSearchNoEmployerProfile => 'Profilsiz ish beruvchi';
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -6790,6 +6896,108 @@ class AppL10nUzCyrl extends AppL10nUz {
   @override
   String get pushChannelDescription =>
       'Аризаларингизга жавоблар, таклифлар, хабарлар ва суҳбатлар.';
+
+  @override
+  String get adminUserHistoryRegistered => 'Рўйхатдан ўтди';
+
+  @override
+  String get adminUserHistoryViaTelegram => 'Telegram орқали рўйхатдан ўтган';
+
+  @override
+  String get adminUserHistoryTelegramLinked => 'Telegram ҳисоби уланди';
+
+  @override
+  String get adminUserEmployerProfile => 'Иш берувчи профили ва вакансиялари';
+
+  @override
+  String get adminUserCandidateProfile => 'Номзод анкетаси';
+
+  @override
+  String get adminEmployerNoProfileTitle => 'Иш берувчи профили тўлдирилмаган';
+
+  @override
+  String get adminEmployerNoProfileBody =>
+      'Бу ҳисоб иш берувчи ролини танлаган, лекин компания анкетасини сақламаган. Сақламагунча у иш берувчилар сонига қўшилмайди, тасдиқлашга тушмайди ва вакансия жойлай олмайди.';
+
+  @override
+  String adminEmployerVerifiedOn(String date) {
+    return '$date да тасдиқланган';
+  }
+
+  @override
+  String adminEmployerVacancies(int count) {
+    return 'Вакансиялар ($count)';
+  }
+
+  @override
+  String get adminEmployerNoVacancies =>
+      'Бу иш берувчи ҳали биронта ҳам вакансия яратмаган.';
+
+  @override
+  String get adminEmployerNoVacanciesUnverified =>
+      'Ҳозирча вакансия йўқ. Иш берувчи вакансияни фақат тасдиқлангандан кейин жойлай олади.';
+
+  @override
+  String adminEmployerVacancyPublished(String date) {
+    return '$date да эълон қилинган';
+  }
+
+  @override
+  String adminEmployerVacancyCreated(String date) {
+    return '$date да яратилган';
+  }
+
+  @override
+  String adminEmployerVacancyApplications(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count та ариза',
+      zero: 'Ариза йўқ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminFieldNotGiven => 'Кўрсатилмаган';
+
+  @override
+  String get adminCandidateNotStartedTitle => 'Номзод анкетани тўлдирмаган';
+
+  @override
+  String get adminCandidateNotStartedBody =>
+      'Ҳисобда номзод роли бор, лекин анкета ҳеч қачон сақланмаган, шунинг учун иш берувчилар уни қидирувда топа олмайди.';
+
+  @override
+  String get adminCandidateIncomplete =>
+      'Мажбурий майдонларнинг ҳаммаси тўлдирилмаган, шунинг учун анкета қидирувда кўринмайди.';
+
+  @override
+  String get adminCandidateExperience => 'Иш тажрибаси';
+
+  @override
+  String get adminCandidateEducation => 'Таълим';
+
+  @override
+  String get adminCandidateNoExperience => 'Иш тажрибаси кўрсатилмаган.';
+
+  @override
+  String get adminCandidateNoEducation => 'Таълим кўрсатилмаган.';
+
+  @override
+  String get adminCandidateNoFiles => 'Файл юкланмаган.';
+
+  @override
+  String get adminVacancyNoActions => 'Бу ҳолатдаги вакансия учун амал йўқ.';
+
+  @override
+  String get adminOpenEmployerProfile => 'Профил ва вакансиялар';
+
+  @override
+  String get adminEmployersWithoutProfile => 'Профилсиз янгилар';
+
+  @override
+  String get adminUserSearchNoEmployerProfile => 'Профилсиз иш берувчи';
 }
 
 /// The translations for Uzbek, using the Latin script (`uz_Latn`).
@@ -10192,4 +10400,110 @@ class AppL10nUzLatn extends AppL10nUz {
   @override
   String get pushChannelDescription =>
       'Arizalaringizga javoblar, takliflar, xabarlar va suhbatlar.';
+
+  @override
+  String get adminUserHistoryRegistered => 'Ro\'yxatdan o\'tdi';
+
+  @override
+  String get adminUserHistoryViaTelegram =>
+      'Telegram orqali ro\'yxatdan o\'tgan';
+
+  @override
+  String get adminUserHistoryTelegramLinked => 'Telegram hisobi ulandi';
+
+  @override
+  String get adminUserEmployerProfile =>
+      'Ish beruvchi profili va vakansiyalari';
+
+  @override
+  String get adminUserCandidateProfile => 'Nomzod anketasi';
+
+  @override
+  String get adminEmployerNoProfileTitle =>
+      'Ish beruvchi profili to\'ldirilmagan';
+
+  @override
+  String get adminEmployerNoProfileBody =>
+      'Bu hisob ish beruvchi rolini tanlagan, lekin kompaniya anketasini saqlamagan. Saqlamaguncha u ish beruvchilar soniga qo\'shilmaydi, tasdiqlashga tushmaydi va vakansiya joylay olmaydi.';
+
+  @override
+  String adminEmployerVerifiedOn(String date) {
+    return '$date da tasdiqlangan';
+  }
+
+  @override
+  String adminEmployerVacancies(int count) {
+    return 'Vakansiyalar ($count)';
+  }
+
+  @override
+  String get adminEmployerNoVacancies =>
+      'Bu ish beruvchi hali birorta ham vakansiya yaratmagan.';
+
+  @override
+  String get adminEmployerNoVacanciesUnverified =>
+      'Hozircha vakansiya yo\'q. Ish beruvchi vakansiyani faqat tasdiqlangandan keyin joylay oladi.';
+
+  @override
+  String adminEmployerVacancyPublished(String date) {
+    return '$date da e\'lon qilingan';
+  }
+
+  @override
+  String adminEmployerVacancyCreated(String date) {
+    return '$date da yaratilgan';
+  }
+
+  @override
+  String adminEmployerVacancyApplications(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ta ariza',
+      zero: 'Ariza yo\'q',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminFieldNotGiven => 'Ko\'rsatilmagan';
+
+  @override
+  String get adminCandidateNotStartedTitle => 'Nomzod anketani to\'ldirmagan';
+
+  @override
+  String get adminCandidateNotStartedBody =>
+      'Hisobda nomzod roli bor, lekin anketa hech qachon saqlanmagan, shuning uchun ish beruvchilar uni qidiruvda topa olmaydi.';
+
+  @override
+  String get adminCandidateIncomplete =>
+      'Majburiy maydonlarning hammasi to\'ldirilmagan, shuning uchun anketa qidiruvda ko\'rinmaydi.';
+
+  @override
+  String get adminCandidateExperience => 'Ish tajribasi';
+
+  @override
+  String get adminCandidateEducation => 'Ta\'lim';
+
+  @override
+  String get adminCandidateNoExperience => 'Ish tajribasi ko\'rsatilmagan.';
+
+  @override
+  String get adminCandidateNoEducation => 'Ta\'lim ko\'rsatilmagan.';
+
+  @override
+  String get adminCandidateNoFiles => 'Fayl yuklanmagan.';
+
+  @override
+  String get adminVacancyNoActions =>
+      'Bu holatdagi vakansiya uchun amal yo\'q.';
+
+  @override
+  String get adminOpenEmployerProfile => 'Profil va vakansiyalar';
+
+  @override
+  String get adminEmployersWithoutProfile => 'Profilsiz yangilar';
+
+  @override
+  String get adminUserSearchNoEmployerProfile => 'Profilsiz ish beruvchi';
 }

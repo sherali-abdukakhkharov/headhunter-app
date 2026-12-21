@@ -31,12 +31,14 @@ class AdminDashboard {
     required this.openComplaints,
     required this.restrictedUsers,
     required this.blockedUsers,
+    this.employersWithoutProfile = 0,
   });
 
   factory AdminDashboard.fromJson(Map<String, dynamic> json) => AdminDashboard(
     period: DashboardPeriod.fromJson(json['period'] as Map<String, dynamic>),
     candidates: CountPair.fromJson(json['candidates'] as Map<String, dynamic>),
     employers: CountPair.fromJson(json['employers'] as Map<String, dynamic>),
+    employersWithoutProfile: _int(json['employersWithoutProfile']),
     awaitingVerification: _int(json['awaitingVerification']),
     awaitingModeration: _int(json['awaitingModeration']),
     activeVacancies: _int(json['activeVacancies']),
@@ -53,6 +55,12 @@ class AdminDashboard {
 
   final CountPair candidates;
   final CountPair employers;
+
+  /// Accounts that took the employer role inside [period] and never saved the
+  /// employer form. [employers] counts profiles, so these are invisible there
+  /// — which read to the client as "two employers could not be added"
+  /// (2026-12-15). Zero from a server older than the field.
+  final int employersWithoutProfile;
 
   /// Employers whose verification is pending, right now (§10.2's first queue).
   final int awaitingVerification;

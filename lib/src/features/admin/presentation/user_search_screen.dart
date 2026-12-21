@@ -63,29 +63,33 @@ class _UserSearchScreenState extends ConsumerState<UserSearchScreen> {
   UserAccountStatus? _status;
   String? _registeredFrom;
   String? _registeredTo;
+  bool _withoutEmployerProfile = false;
 
   bool _showRefinements = false;
 
-  /// The `?status=` this screen has already acted on.
+  /// The query this screen has already acted on.
   ///
   /// Compared against rather than read fresh on every build, because adopting
   /// it runs a search: a rebuild for any other reason — a keystroke, a chip —
-  /// must not re-ask the server the question it already answered.
-  String? _adoptedStatus;
+  /// must not re-ask the server the question it already answered. The whole
+  /// query rather than `?status=` alone, since the dashboard's "without a
+  /// profile" figure names a flag and two dates instead.
+  String? _adoptedQuery;
   bool _hasAdopted = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
 
-    final raw = GoRouterState.of(
-      context,
-    ).uri.queryParameters[Routes.adminUserStatusParam];
-    if (_hasAdopted && raw == _adoptedStatus) return;
+    final uri = GoRouterState.of(context).uri;
+    final params = uri.queryParameters;
+    final raw = params[Routes.adminUserStatusParam];
+    final noProfile = params[Routes.adminUserNoEmployerProfileParam] == 'true';
+    if (_hasAdopted && uri.query == _adoptedQuery) return;
 
     _hasAdopted = true;
-    _adoptedStatus = raw;
-    if (raw == null) return;
+    _adoptedQuery = uri.query;
+    if (raw == null && !noProfile) return;
 
     setState(() {
       // Everything else is cleared. A counter says "show me the restricted
@@ -95,9 +99,11 @@ class _UserSearchScreenState extends ConsumerState<UserSearchScreen> {
       _phone.clear();
       _name.clear();
       _role = null;
-      _registeredFrom = null;
-      _registeredTo = null;
-      _status = UserAccountStatus.fromWire(raw);
+      _registeredFrom = params[Routes.adminUserFromParam];
+      _registeredTo = params[Routes.adminUserToParam];
+      _status = raw == null ? null : UserAccountStatus.fromWire(raw);
+      _withoutEmployerProfile = noProfile;
+      _role = noProfile ? AppRole.employer : null;
       _showRefinements = true;
     });
 
@@ -122,6 +128,7 @@ class _UserSearchScreenState extends ConsumerState<UserSearchScreen> {
     status: _status,
     registeredFrom: _registeredFrom,
     registeredTo: _registeredTo,
+    withoutEmployerProfile: _withoutEmployerProfile,
   );
 
   Future<void> _run() => ref.read(userSearchProvider.notifier).search(_filters);
@@ -134,6 +141,7 @@ class _UserSearchScreenState extends ConsumerState<UserSearchScreen> {
       _status = null;
       _registeredFrom = null;
       _registeredTo = null;
+      _withoutEmployerProfile = false;
     });
   }
 
@@ -230,8 +238,11 @@ class _UserSearchScreenState extends ConsumerState<UserSearchScreen> {
                 status: _status,
                 registeredFrom: _registeredFrom,
                 registeredTo: _registeredTo,
+                withoutEmployerProfile: _withoutEmployerProfile,
                 datesAreReversed: filters.datesAreReversed,
                 onRole: (role) => setState(() => _role = role),
+                onWithoutEmployerProfile: (value) =>
+                    setState(() => _withoutEmployerProfile = value),
                 onStatus: (status) => setState(() => _status = status),
                 onFrom: (day) => setState(() => _registeredFrom = day),
                 onTo: (day) => setState(() => _registeredTo = day),
@@ -294,8 +305,10 @@ class _Refinements extends StatelessWidget {
     required this.status,
     required this.registeredFrom,
     required this.registeredTo,
+    required this.withoutEmployerProfile,
     required this.datesAreReversed,
     required this.onRole,
+    required this.onWithoutEmployerProfile,
     required this.onStatus,
     required this.onFrom,
     required this.onTo,
@@ -305,8 +318,10 @@ class _Refinements extends StatelessWidget {
   final UserAccountStatus? status;
   final String? registeredFrom;
   final String? registeredTo;
+  final bool withoutEmployerProfile;
   final bool datesAreReversed;
   final ValueChanged<AppRole?> onRole;
+  final ValueChanged<bool> onWithoutEmployerProfile;
   final ValueChanged<UserAccountStatus?> onStatus;
   final ValueChanged<String?> onFrom;
   final ValueChanged<String?> onTo;
@@ -337,6 +352,15 @@ class _Refinements extends StatelessWidget {
                 // a lit toggle already implies.
                 onTap: () => onRole(role == value ? null : value),
               ),
+            // Beside the roles because it is a question about one: an account
+            // that took the employer role and never saved the form. The
+            // dashboard counts profiles, so this chip is the only way to see
+            // them as a list.
+            HhFilterChip(
+              label: l10n.adminUserSearchNoEmployerProfile,
+              selected: withoutEmployerProfile,
+              onTap: () => onWithoutEmployerProfile(!withoutEmployerProfile),
+            ),
           ],
         ),
 

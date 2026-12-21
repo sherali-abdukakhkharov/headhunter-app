@@ -5908,6 +5908,168 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Answers to your applications, invitations, messages and interviews.'**
   String get pushChannelDescription;
+
+  /// The first row of an account's status history: its creation. Replaces 'by the platform, when the date passed', which every account's first row used to say.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered'**
+  String get adminUserHistoryRegistered;
+
+  /// Shown for the server-written reason code registration_telegram, which used to be printed raw.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed up through Telegram'**
+  String get adminUserHistoryViaTelegram;
+
+  /// Shown for the server-written reason code telegram_account_linked, which used to be printed raw.
+  ///
+  /// In en, this message translates to:
+  /// **'Telegram account linked'**
+  String get adminUserHistoryTelegramLinked;
+
+  /// Row on an account that opens its employer profile and every vacancy; also that screen's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer profile and vacancies'**
+  String get adminUserEmployerProfile;
+
+  /// Row on an account that opens the candidate's profile read-only; also that screen's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Candidate profile'**
+  String get adminUserCandidateProfile;
+
+  /// The account holds the employer role but never saved the employer form.
+  ///
+  /// In en, this message translates to:
+  /// **'The employer profile is not filled in'**
+  String get adminEmployerNoProfileTitle;
+
+  /// Why an employer-role account without a profile is invisible on the dashboard and in the queues.
+  ///
+  /// In en, this message translates to:
+  /// **'This account chose the employer role but never saved the company form. Until it does, it is not counted among employers, does not reach verification and cannot post vacancies.'**
+  String get adminEmployerNoProfileBody;
+
+  /// When the employer was verified, as a calendar day.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified {date}'**
+  String adminEmployerVerifiedOn(String date);
+
+  /// Heading over every vacancy this employer has created, in any status.
+  ///
+  /// In en, this message translates to:
+  /// **'Vacancies ({count})'**
+  String adminEmployerVacancies(int count);
+
+  /// A verified employer with no vacancies.
+  ///
+  /// In en, this message translates to:
+  /// **'This employer has not created any vacancies yet.'**
+  String get adminEmployerNoVacancies;
+
+  /// An unverified employer with no vacancies — BR-03 is usually why.
+  ///
+  /// In en, this message translates to:
+  /// **'No vacancies yet. An employer can publish vacancies only after verification.'**
+  String get adminEmployerNoVacanciesUnverified;
+
+  /// When a vacancy was first published, as a calendar day.
+  ///
+  /// In en, this message translates to:
+  /// **'Published {date}'**
+  String adminEmployerVacancyPublished(String date);
+
+  /// When a never-published vacancy was created, as a calendar day.
+  ///
+  /// In en, this message translates to:
+  /// **'Created {date}'**
+  String adminEmployerVacancyCreated(String date);
+
+  /// How many applications a vacancy has received.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No applications} =1{1 application} other{{count} applications}}'**
+  String adminEmployerVacancyApplications(int count);
+
+  /// A profile field the user left empty, on an administrator's read-only view.
+  ///
+  /// In en, this message translates to:
+  /// **'Not given'**
+  String get adminFieldNotGiven;
+
+  /// The account holds the candidate role but never saved the profile form.
+  ///
+  /// In en, this message translates to:
+  /// **'The candidate has not filled in the profile'**
+  String get adminCandidateNotStartedTitle;
+
+  /// What a never-saved candidate profile means.
+  ///
+  /// In en, this message translates to:
+  /// **'The account has the candidate role, but the profile form was never saved, so employers cannot find it in search.'**
+  String get adminCandidateNotStartedBody;
+
+  /// Under the visibility line, when the profile is incomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Not all required fields are filled in, so the profile is not shown in search.'**
+  String get adminCandidateIncomplete;
+
+  /// Section heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Work experience'**
+  String get adminCandidateExperience;
+
+  /// Section heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get adminCandidateEducation;
+
+  /// Empty experience list.
+  ///
+  /// In en, this message translates to:
+  /// **'No work experience given.'**
+  String get adminCandidateNoExperience;
+
+  /// Empty education list.
+  ///
+  /// In en, this message translates to:
+  /// **'No education given.'**
+  String get adminCandidateNoEducation;
+
+  /// Empty file list.
+  ///
+  /// In en, this message translates to:
+  /// **'No files uploaded.'**
+  String get adminCandidateNoFiles;
+
+  /// A draft, rejected or closed vacancy opened from an employer's list: nothing to approve, pause or close.
+  ///
+  /// In en, this message translates to:
+  /// **'No action is available for a vacancy in this status.'**
+  String get adminVacancyNoActions;
+
+  /// Link from a verification card to the employer's whole profile and vacancy list.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile and vacancies'**
+  String get adminOpenEmployerProfile;
+
+  /// Dashboard figure under Employers: accounts that took the employer role in the period and never saved the form. Not part of the employers count.
+  ///
+  /// In en, this message translates to:
+  /// **'New without a profile'**
+  String get adminEmployersWithoutProfile;
+
+  /// User search filter chip: holds the employer role, never saved the employer form.
+  ///
+  /// In en, this message translates to:
+  /// **'No employer profile'**
+  String get adminUserSearchNoEmployerProfile;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

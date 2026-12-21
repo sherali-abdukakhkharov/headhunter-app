@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:jobbridge_app/l10n/generated/app_l10n.dart';
 import 'package:jobbridge_app/src/core/auth/app_role.dart';
 import 'package:jobbridge_app/src/core/auth/session_controller.dart';
+import 'package:jobbridge_app/src/core/auth/session_state.dart';
 import 'package:jobbridge_app/src/core/design/design.dart';
 import 'package:jobbridge_app/src/core/network/api_exception.dart';
+import 'package:jobbridge_app/src/core/router/routes.dart';
 
 /// Where an account with no role is held (§2.3).
 ///
@@ -33,8 +36,9 @@ import 'package:jobbridge_app/src/core/network/api_exception.dart';
 /// is granted by another administrator (§10), never self-selected — offering it
 /// here would be a privilege-escalation control that happens to be a button.
 ///
-/// Nothing navigates on success: the granted roles change the session and the
-/// redirect chain moves into the shell on its own.
+/// The granted roles change the session and the redirect chain moves into the
+/// shell on its own. The one navigation here sends a new employer to the
+/// company form rather than the dashboard — see `_submit`.
 class RoleSelectionScreen extends ConsumerStatefulWidget {
   const RoleSelectionScreen({super.key});
 
@@ -74,8 +78,24 @@ class _RoleSelectionScreenState extends ConsumerState<RoleSelectionScreen> {
       await ref
           .read(sessionControllerProvider.notifier)
           .selectRoles(Set.of(_selected));
-      // Deliberately no navigation: the granted roles change the session, and
-      // the redirect chain moves into the shell on its own.
+
+      // The redirect chain moves into the shell on its own; this only names
+      // *where* in it, for the one role that cannot do anything yet.
+      //
+      // A new employer used to land on the dashboard, and in December 2026
+      // twenty-two of twenty-eight stopped there: they went to post a vacancy
+      // or search candidates, met "fill in your employer profile first", and
+      // never opened the form — so the administrator's count of employers
+      // did not move, which read to the client as "employers cannot be
+      // added". The form is the first thing an employer has to do, so it is
+      // the first thing they see. Not a role switch, so no `switchRoleAndGo`:
+      // the employer role is already the active one.
+      if (!mounted) return;
+      final session = ref.read(sessionControllerProvider);
+      if (session is SessionActive &&
+          session.effectiveRole == AppRole.employer) {
+        GoRouter.of(context).go(Routes.employerCompany);
+      }
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } finally {

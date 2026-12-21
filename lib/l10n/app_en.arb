@@ -4290,5 +4290,138 @@
   "pushChannelDescription": "Answers to your applications, invitations, messages and interviews.",
   "@pushChannelDescription": {
     "description": "Android notification channel description (§9.2). Sits under the name in system settings and says what lands in this channel."
+  },
+  "adminUserHistoryRegistered": "Registered",
+  "@adminUserHistoryRegistered": {
+    "description": "The first row of an account's status history: its creation. Replaces 'by the platform, when the date passed', which every account's first row used to say."
+  },
+  "adminUserHistoryViaTelegram": "Signed up through Telegram",
+  "@adminUserHistoryViaTelegram": {
+    "description": "Shown for the server-written reason code registration_telegram, which used to be printed raw."
+  },
+  "adminUserHistoryTelegramLinked": "Telegram account linked",
+  "@adminUserHistoryTelegramLinked": {
+    "description": "Shown for the server-written reason code telegram_account_linked, which used to be printed raw."
+  },
+  "adminUserEmployerProfile": "Employer profile and vacancies",
+  "@adminUserEmployerProfile": {
+    "description": "Row on an account that opens its employer profile and every vacancy; also that screen's title."
+  },
+  "adminUserCandidateProfile": "Candidate profile",
+  "@adminUserCandidateProfile": {
+    "description": "Row on an account that opens the candidate's profile read-only; also that screen's title."
+  },
+  "adminEmployerNoProfileTitle": "The employer profile is not filled in",
+  "@adminEmployerNoProfileTitle": {
+    "description": "The account holds the employer role but never saved the employer form."
+  },
+  "adminEmployerNoProfileBody": "This account chose the employer role but never saved the company form. Until it does, it is not counted among employers, does not reach verification and cannot post vacancies.",
+  "@adminEmployerNoProfileBody": {
+    "description": "Why an employer-role account without a profile is invisible on the dashboard and in the queues."
+  },
+  "adminEmployerVerifiedOn": "Verified {date}",
+  "@adminEmployerVerifiedOn": {
+    "description": "When the employer was verified, as a calendar day.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminEmployerVacancies": "Vacancies ({count})",
+  "@adminEmployerVacancies": {
+    "description": "Heading over every vacancy this employer has created, in any status.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminEmployerNoVacancies": "This employer has not created any vacancies yet.",
+  "@adminEmployerNoVacancies": {
+    "description": "A verified employer with no vacancies."
+  },
+  "adminEmployerNoVacanciesUnverified": "No vacancies yet. An employer can publish vacancies only after verification.",
+  "@adminEmployerNoVacanciesUnverified": {
+    "description": "An unverified employer with no vacancies — BR-03 is usually why."
+  },
+  "adminEmployerVacancyPublished": "Published {date}",
+  "@adminEmployerVacancyPublished": {
+    "description": "When a vacancy was first published, as a calendar day.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminEmployerVacancyCreated": "Created {date}",
+  "@adminEmployerVacancyCreated": {
+    "description": "When a never-published vacancy was created, as a calendar day.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminEmployerVacancyApplications": "{count, plural, =0{No applications} =1{1 application} other{{count} applications}}",
+  "@adminEmployerVacancyApplications": {
+    "description": "How many applications a vacancy has received.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminFieldNotGiven": "Not given",
+  "@adminFieldNotGiven": {
+    "description": "A profile field the user left empty, on an administrator's read-only view."
+  },
+  "adminCandidateNotStartedTitle": "The candidate has not filled in the profile",
+  "@adminCandidateNotStartedTitle": {
+    "description": "The account holds the candidate role but never saved the profile form."
+  },
+  "adminCandidateNotStartedBody": "The account has the candidate role, but the profile form was never saved, so employers cannot find it in search.",
+  "@adminCandidateNotStartedBody": {
+    "description": "What a never-saved candidate profile means."
+  },
+  "adminCandidateIncomplete": "Not all required fields are filled in, so the profile is not shown in search.",
+  "@adminCandidateIncomplete": {
+    "description": "Under the visibility line, when the profile is incomplete."
+  },
+  "adminCandidateExperience": "Work experience",
+  "@adminCandidateExperience": {
+    "description": "Section heading."
+  },
+  "adminCandidateEducation": "Education",
+  "@adminCandidateEducation": {
+    "description": "Section heading."
+  },
+  "adminCandidateNoExperience": "No work experience given.",
+  "@adminCandidateNoExperience": {
+    "description": "Empty experience list."
+  },
+  "adminCandidateNoEducation": "No education given.",
+  "@adminCandidateNoEducation": {
+    "description": "Empty education list."
+  },
+  "adminCandidateNoFiles": "No files uploaded.",
+  "@adminCandidateNoFiles": {
+    "description": "Empty file list."
+  },
+  "adminVacancyNoActions": "No action is available for a vacancy in this status.",
+  "@adminVacancyNoActions": {
+    "description": "A draft, rejected or closed vacancy opened from an employer's list: nothing to approve, pause or close."
+  },
+  "adminOpenEmployerProfile": "Profile and vacancies",
+  "@adminOpenEmployerProfile": {
+    "description": "Link from a verification card to the employer's whole profile and vacancy list."
+  },
+  "adminEmployersWithoutProfile": "New without a profile",
+  "@adminEmployersWithoutProfile": {
+    "description": "Dashboard figure under Employers: accounts that took the employer role in the period and never saved the form. Not part of the employers count."
+  },
+  "adminUserSearchNoEmployerProfile": "No employer profile",
+  "@adminUserSearchNoEmployerProfile": {
+    "description": "User search filter chip: holds the employer role, never saved the employer form."
   }
 }

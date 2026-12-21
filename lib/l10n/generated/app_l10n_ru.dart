@@ -3447,4 +3447,110 @@ class AppL10nRu extends AppL10n {
   @override
   String get pushChannelDescription =>
       'Ответы на ваши отклики, приглашения, сообщения и собеседования.';
+
+  @override
+  String get adminUserHistoryRegistered => 'Регистрация';
+
+  @override
+  String get adminUserHistoryViaTelegram => 'Зарегистрирован через Telegram';
+
+  @override
+  String get adminUserHistoryTelegramLinked => 'Привязан аккаунт Telegram';
+
+  @override
+  String get adminUserEmployerProfile => 'Профиль работодателя и вакансии';
+
+  @override
+  String get adminUserCandidateProfile => 'Анкета кандидата';
+
+  @override
+  String get adminEmployerNoProfileTitle => 'Профиль работодателя не заполнен';
+
+  @override
+  String get adminEmployerNoProfileBody =>
+      'Этот аккаунт выбрал роль работодателя, но так и не сохранил анкету компании. Пока он этого не сделает, он не учитывается среди работодателей, не попадает на проверку и не может размещать вакансии.';
+
+  @override
+  String adminEmployerVerifiedOn(String date) {
+    return 'Подтверждён $date';
+  }
+
+  @override
+  String adminEmployerVacancies(int count) {
+    return 'Вакансии ($count)';
+  }
+
+  @override
+  String get adminEmployerNoVacancies =>
+      'Этот работодатель ещё не создал ни одной вакансии.';
+
+  @override
+  String get adminEmployerNoVacanciesUnverified =>
+      'Вакансий пока нет. Публиковать вакансии работодатель может только после проверки.';
+
+  @override
+  String adminEmployerVacancyPublished(String date) {
+    return 'Опубликована $date';
+  }
+
+  @override
+  String adminEmployerVacancyCreated(String date) {
+    return 'Создана $date';
+  }
+
+  @override
+  String adminEmployerVacancyApplications(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count отклика',
+      many: '$count откликов',
+      few: '$count отклика',
+      one: '$count отклик',
+      zero: 'Нет откликов',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminFieldNotGiven => 'Не указано';
+
+  @override
+  String get adminCandidateNotStartedTitle => 'Кандидат не заполнил анкету';
+
+  @override
+  String get adminCandidateNotStartedBody =>
+      'У аккаунта есть роль кандидата, но анкета ни разу не сохранялась, поэтому работодатели не найдут его в поиске.';
+
+  @override
+  String get adminCandidateIncomplete =>
+      'Заполнены не все обязательные поля, поэтому анкета не показывается в поиске.';
+
+  @override
+  String get adminCandidateExperience => 'Опыт работы';
+
+  @override
+  String get adminCandidateEducation => 'Образование';
+
+  @override
+  String get adminCandidateNoExperience => 'Опыт работы не указан.';
+
+  @override
+  String get adminCandidateNoEducation => 'Образование не указано.';
+
+  @override
+  String get adminCandidateNoFiles => 'Файлы не загружены.';
+
+  @override
+  String get adminVacancyNoActions =>
+      'Для вакансии в этом статусе действий нет.';
+
+  @override
+  String get adminOpenEmployerProfile => 'Профиль и вакансии';
+
+  @override
+  String get adminEmployersWithoutProfile => 'Новые без профиля';
+
+  @override
+  String get adminUserSearchNoEmployerProfile => 'Работодатель без профиля';
 }

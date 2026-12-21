@@ -719,6 +719,8 @@ void main() {
       );
 
       expect(find.text('Restricted until 2026-09-01'), findsOneWidget);
+      // Below the account's profile links, so past the first screen.
+      await reveal(tester, find.text('Three upheld complaints in a month'));
       expect(
         find.text('Three upheld complaints in a month'),
         findsOneWidget,
@@ -747,9 +749,40 @@ void main() {
 
       // BR-10's guard lifting an expired restriction writes a row with no
       // actor: the difference between a decision and a deadline.
+      await reveal(tester, find.text('By the platform, when the date passed'));
       expect(
         find.text('By the platform, when the date passed'),
         findsOneWidget,
+      );
+    });
+
+    // Every account's first row used to read "by the platform, when the date
+    // passed" with `registration` printed under it — a deadline nobody set
+    // and a machine code (the client's administrator, 2026-12-21).
+    testWidgets('the first row is the registration, in words', (
+      tester,
+    ) async {
+      await pumpDetail(
+        tester,
+        detail: _detail(
+          history: const [
+            {
+              'fromStatus': null,
+              'toStatus': 'active',
+              'actorRole': null,
+              'reason': 'registration',
+              'createdAt': '2026-08-22T00:00:00+05:00',
+            },
+          ],
+        ),
+      );
+
+      await reveal(tester, find.text('Registered'));
+      expect(find.text('Registered'), findsOneWidget);
+      expect(find.text('registration'), findsNothing);
+      expect(
+        find.text('By the platform, when the date passed'),
+        findsNothing,
       );
     });
 

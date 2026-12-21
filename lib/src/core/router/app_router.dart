@@ -10,7 +10,9 @@ import 'package:jobbridge_app/src/core/config/app_flavor.dart';
 import 'package:jobbridge_app/src/core/router/routes.dart';
 import 'package:jobbridge_app/src/core/router/shell_tabs.dart';
 import 'package:jobbridge_app/src/features/admin/domain/audit_entry.dart';
+import 'package:jobbridge_app/src/features/admin/presentation/admin_candidate_screen.dart';
 import 'package:jobbridge_app/src/features/admin/presentation/admin_dashboard_screen.dart';
+import 'package:jobbridge_app/src/features/admin/presentation/admin_employer_screen.dart';
 import 'package:jobbridge_app/src/features/admin/presentation/admin_pricing_screen.dart';
 import 'package:jobbridge_app/src/features/admin/presentation/admin_queue_screen.dart';
 import 'package:jobbridge_app/src/features/admin/presentation/admin_wallet_detail_screen.dart';
@@ -369,6 +371,36 @@ StatefulShellRoute _shellFor(AppRole role) => StatefulShellRoute.indexedStack(
                   name: 'adminUserDetail',
                   builder: (context, state) =>
                       UserDetailScreen(userId: state.pathParameters['id']!),
+                  // The account's two profiles, each a child of the account so
+                  // back returns to it. Separate screens rather than sections
+                  // of the account's own, because each is a logged read of
+                  // protected data (§11.1) and opening an account to restrict
+                  // it should not also read its anketa.
+                  routes: [
+                    GoRoute(
+                      path: Routes.adminUserEmployerSegment,
+                      name: 'adminUserEmployer',
+                      builder: (context, state) => AdminEmployerScreen(
+                        userId: state.pathParameters['id']!,
+                      ),
+                      routes: [
+                        GoRoute(
+                          path: ':vacancyId',
+                          name: 'adminUserEmployerVacancy',
+                          builder: (context, state) => VacancyReviewScreen(
+                            vacancyId: state.pathParameters['vacancyId']!,
+                          ),
+                        ),
+                      ],
+                    ),
+                    GoRoute(
+                      path: Routes.adminUserCandidateSegment,
+                      name: 'adminUserCandidate',
+                      builder: (context, state) => AdminCandidateScreen(
+                        userId: state.pathParameters['id']!,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ],

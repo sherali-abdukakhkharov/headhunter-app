@@ -5,8 +5,10 @@ import 'package:jobbridge_app/src/core/design/design.dart';
 import 'package:jobbridge_app/src/core/format/moderation_reason.dart';
 import 'package:jobbridge_app/src/core/format/vacancy_pay.dart';
 import 'package:jobbridge_app/src/core/network/api_exception.dart';
+import 'package:jobbridge_app/src/features/admin/data/admin_profiles_repository.dart';
 import 'package:jobbridge_app/src/features/admin/data/admin_repository.dart';
 import 'package:jobbridge_app/src/features/admin/domain/admin_decision.dart';
+import 'package:jobbridge_app/src/features/admin/domain/complaint_action.dart';
 import 'package:jobbridge_app/src/features/admin/domain/moderation_decision.dart';
 import 'package:jobbridge_app/src/features/admin/domain/moderation_queue_item.dart';
 import 'package:jobbridge_app/src/features/admin/domain/vacancy_review.dart';
@@ -14,6 +16,7 @@ import 'package:jobbridge_app/src/features/admin/presentation/admin_decision_she
 import 'package:jobbridge_app/src/features/dictionaries/domain/dictionary_type.dart';
 import 'package:jobbridge_app/src/features/dictionaries/presentation/dictionary_label.dart';
 import 'package:jobbridge_app/src/features/discovery/presentation/vacancy_requirement_groups.dart';
+import 'package:jobbridge_app/src/features/vacancy/presentation/vacancy_status.dart';
 
 /// One vacancy, read in full before §10.2's decision (BR-04, BR-12).
 ///
@@ -145,6 +148,16 @@ class _Review extends ConsumerWidget {
           const SizedBox(height: HhSpace.sectionGap),
         ],
 
+        // The status, because this screen is no longer reached only from the
+        // moderation queue: an employer's vacancy list opens it for a vacancy
+        // in any status, and the actions below depend on which.
+        if (review.status case final status?) ...[
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: vacancyBadge(status, l10n),
+          ),
+          const SizedBox(height: HhSpace.sm),
+        ],
         Text(
           review.title ?? l10n.vacancyUntitled,
           style: HhTypography.title,
@@ -241,19 +254,80 @@ class _Review extends ConsumerWidget {
         ],
 
         const SizedBox(height: HhSpace.sectionGap),
-        // Approve first: the common case in a moderation queue is a posting
-        // that is fine, and BR-04 makes approving the act that publishes it.
-        HhButton(
-          label: l10n.adminPublish,
-          onPressed: () => _decide(context, ref, ModerationDecision.approve),
-        ),
-        const SizedBox(height: HhSpace.sm),
-        HhButton.secondary(
-          label: l10n.adminSendBack,
-          onPressed: () => _decide(context, ref, ModerationDecision.reject),
-        ),
+        // The actions the vacancy's status allows. Moderation's two only
+        // while it is under moderation — the server refuses them otherwise —
+        // and §10.2's pause and remove on a published one, which until this
+        // screen was reachable only through a complaint. A status with
+        // neither (draft, rejected, closed) offers nothing, and says so.
+        if (review.status == null || review.status == 'under_moderation') ...[
+          // Approve first: the common case in a moderation queue is a posting
+          // that is fine, and BR-04 makes approving the act that publishes it.
+          HhButton(
+            label: l10n.adminPublish,
+            onPressed: () => _decide(context, ref, ModerationDecision.approve),
+          ),
+          const SizedBox(height: HhSpace.sm),
+          HhButton.secondary(
+            label: l10n.adminSendBack,
+            onPressed: () => _decide(context, ref, ModerationDecision.reject),
+          ),
+        ] else if (VacancyAdminStatus.availableFor(review.status)
+            case final actions when actions.isNotEmpty)
+          for (final action in actions) ...[
+            HhButton.secondary(
+              label: action == VacancyAdminStatus.paused
+                  ? l10n.adminPauseVacancy
+                  : l10n.adminCloseVacancy,
+              onPressed: () => _administrate(context, ref, action),
+            ),
+            const SizedBox(height: HhSpace.sm),
+          ]
+        else
+          Text(
+            l10n.adminVacancyNoActions,
+            style: HhTypography.body.copyWith(color: HhColors.inkMuted),
+          ),
       ],
     );
+  }
+
+  /// §10.2's pause-or-remove on a **live** vacancy, outside a complaint.
+  Future<void> _administrate(
+    BuildContext context,
+    WidgetRef ref,
+    VacancyAdminStatus action,
+  ) async {
+    final l10n = AppL10n.of(context);
+    final pausing = action == VacancyAdminStatus.paused;
+
+    final outcome = await showAdminDecisionSheet(
+      context,
+      title: pausing
+          ? l10n.adminPauseVacancyTitle
+          : l10n.adminCloseVacancyTitle,
+      subject: review.title ?? l10n.vacancyUntitled,
+      body: pausing ? l10n.adminPauseVacancyBody : l10n.adminCloseVacancyBody,
+      confirmLabel: pausing ? l10n.adminPauseVacancy : l10n.adminCloseVacancy,
+      // The employer is owed an explanation, as on the complaint screen.
+      needsReason: true,
+      send: (input) => ref
+          .read(adminRepositoryProvider)
+          .administrateVacancy(vacancyId, action, input.reason ?? ''),
+    );
+
+    if (outcome == AdminDecisionOutcome.dismissed) return;
+
+    // Stay, and reload: the badge and the remaining actions both follow the
+    // new status — after a pause only "remove" is left. The employer's list
+    // is refreshed too, since that is where this screen was opened from.
+    ref
+      ..invalidate(vacancyForReviewProvider(vacancyId))
+      ..invalidate(adminEmployerProvider)
+      ..invalidate(adminDashboardProvider);
+
+    if (outcome == AdminDecisionOutcome.sent && context.mounted) {
+      HhToast.show(context, message: l10n.adminDecisionRecorded);
+    }
   }
 
   /// Pay as the employer set it, or the negotiable line.

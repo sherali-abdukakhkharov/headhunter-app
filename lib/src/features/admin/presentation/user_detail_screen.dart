@@ -214,6 +214,34 @@ class _Detail extends ConsumerWidget {
           ),
         ),
 
+        // The account's profiles, one row per role that has one. §10.2 asks
+        // an administrator to judge employers and their vacancies, and §10.4
+        // to act on candidates; neither is possible from an account card that
+        // shows a phone and a status, which is what the client's
+        // administrator found on 2026-12-21. Rows that lead somewhere rather
+        // than the profile inline: each is a logged read (§11.1), and opening
+        // an account to restrict it must not read its anketa as a side effect.
+        if (user.roles.contains(AppRole.employer)) ...[
+          const SizedBox(height: HhSpace.md),
+          _ProfileLink(
+            label: l10n.adminUserEmployerProfile,
+            iconPath: HhIconPath.building,
+            onTap: () => GoRouter.of(
+              context,
+            ).go(Routes.adminUserEmployerFor(user.userId)),
+          ),
+        ],
+        if (user.roles.contains(AppRole.candidate)) ...[
+          const SizedBox(height: HhSpace.md),
+          _ProfileLink(
+            label: l10n.adminUserCandidateProfile,
+            iconPath: HhIconPath.person,
+            onTap: () => GoRouter.of(
+              context,
+            ).go(Routes.adminUserCandidateFor(user.userId)),
+          ),
+        ],
+
         const SizedBox(height: HhSpace.sectionGap),
         Text(l10n.adminUserActions, style: HhTypography.label),
         const SizedBox(height: HhSpace.sm),
@@ -500,24 +528,77 @@ class _HistoryRow extends StatelessWidget {
             // Who, and "the platform" where nobody: BR-10's guard lifting an
             // expired restriction writes a row with no actor, and that is the
             // difference between a decision and a deadline.
-            switch (entry.actorRole) {
-              final role? => l10n.adminUserHistoryBy(roleLabel(role, l10n)),
+            //
+            // **Except the first row.** Registration also writes a row with no
+            // actor, and every account has one — so for as long as this screen
+            // existed, every account's history began "by the platform, when
+            // the date passed", which describes nothing that happened (seen by
+            // the client's administrator, 2026-12-21). A row with no previous
+            // status is a creation, and says so.
+            switch ((entry.fromStatus, entry.actorRole)) {
+              (null, _) => l10n.adminUserHistoryRegistered,
+              (_, final role?) => l10n.adminUserHistoryBy(
+                roleLabel(role, l10n),
+              ),
               _ => l10n.adminUserHistoryAutomatic,
             },
             style: HhTypography.caption.copyWith(color: HhColors.inkMuted),
           ),
 
-          if (entry.reason case final reason?) ...[
+          if (historyReasonText(entry.reason, l10n) case final reason?) ...[
             const SizedBox(height: HhSpace.sm),
-            // The administrator's own words (§2.4), whole.
             Text(reason, style: HhTypography.body),
           ],
         ],
       ),
     );
   }
-
 }
+
+/// One of the account's profiles, as a row that opens it.
+class _ProfileLink extends StatelessWidget {
+  const _ProfileLink({
+    required this.label,
+    required this.iconPath,
+    required this.onTap,
+  });
+
+  final String label;
+  final String iconPath;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => HhCard(
+    onTap: onTap,
+    child: Row(
+      children: [
+        HhIcon(iconPath, size: 20, color: HhColors.inkMuted),
+        const SizedBox(width: HhSpace.md),
+        Expanded(child: Text(label, style: HhTypography.bodyStrong)),
+        const HhIcon(
+          HhIconPath.chevronRight,
+          size: 18,
+          color: HhColors.inkSubtle,
+        ),
+      ],
+    ),
+  );
+}
+
+/// What to print under a status-history row, or null for nothing.
+///
+/// An administrator's reason is their own words (§2.4) and is shown whole. But
+/// the server writes three rows itself, and their reason is a **code** — the
+/// sign-up and the Telegram link, from `auth.service.ts` — which printed raw
+/// put `registration` on the first row of every account. A machine value must
+/// never reach a screen, so each is said in words, and the plain sign-up says
+/// nothing at all: the line above it already reads "registered".
+String? historyReasonText(String? reason, AppL10n l10n) => switch (reason) {
+  null || '' || 'registration' => null,
+  'registration_telegram' => l10n.adminUserHistoryViaTelegram,
+  'telegram_account_linked' => l10n.adminUserHistoryTelegramLinked,
+  final text => text,
+};
 
 /// One complaint filed about this account.
 ///

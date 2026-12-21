@@ -346,6 +346,21 @@ class _Period extends ConsumerWidget {
               const Divider(height: 1, color: HhColors.borderFaint),
               const SizedBox(height: HhSpace.md),
               _CountPairRow(label: l10n.adminEmployers, pair: data.employers),
+              const SizedBox(height: HhSpace.md),
+              // Under the employers and not beside them: these accounts are
+              // *not* in that count, and a third column would read as a part
+              // of it. They lead to the list, because a number of people who
+              // stopped half-way is only useful if you can find them.
+              _Figure(
+                value: data.employersWithoutProfile,
+                label: l10n.adminEmployersWithoutProfile,
+                onTap: () => GoRouter.of(context).go(
+                  Routes.adminUsersWithoutEmployerProfile(
+                    from: DashboardPeriod.formatDate(period.from),
+                    to: DashboardPeriod.formatDate(period.to),
+                  ),
+                ),
+              ),
             ],
           ),
         ),

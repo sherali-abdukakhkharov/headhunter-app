@@ -176,6 +176,43 @@ abstract final class Routes {
   /// results the administrator searched for.
   static String adminUserFor(String userId) => '$adminUsers/$userId';
 
+  static const adminUserEmployerSegment = 'employer';
+  static const adminUserCandidateSegment = 'candidate';
+
+  /// An account's employer profile and every one of its vacancies.
+  static String adminUserEmployerFor(String userId) =>
+      '${adminUserFor(userId)}/$adminUserEmployerSegment';
+
+  /// §10.2's vacancy review, opened from an employer's vacancy list.
+  ///
+  /// The same screen as [adminVacancyReviewFor], registered a second time
+  /// under the users tab so back returns to the employer rather than to the
+  /// moderation queue — `go` to the moderation path would switch tabs.
+  static String adminUserEmployerVacancyFor(String userId, String vacancyId) =>
+      '${adminUserEmployerFor(userId)}/$vacancyId';
+
+  /// An account's candidate anketa: fields, history and files.
+  static String adminUserCandidateFor(String userId) =>
+      '${adminUserFor(userId)}/$adminUserCandidateSegment';
+
+  /// The query flag that narrows §10.4's list to accounts holding the employer
+  /// role with no employer profile saved — where the dashboard's "without a
+  /// profile" figure leads.
+  static const adminUserNoEmployerProfileParam = 'withoutEmployerProfile';
+
+  /// The registration dates a dashboard figure names, inclusive `yyyy-MM-dd`.
+  static const adminUserFromParam = 'registeredFrom';
+  static const adminUserToParam = 'registeredTo';
+
+  /// §10.4's list: employer-role accounts with no profile, registered inside
+  /// the dashboard's period.
+  static String adminUsersWithoutEmployerProfile({
+    required String from,
+    required String to,
+  }) =>
+      '$adminUsers?$adminUserNoEmployerProfileParam=true'
+      '&$adminUserFromParam=$from&$adminUserToParam=$to';
+
   /// §10.4's audit log.
   ///
   /// **A sibling of `adminUserFor`, and it must be registered before it** — the

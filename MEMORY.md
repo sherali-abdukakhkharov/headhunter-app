@@ -16,7 +16,7 @@ Not for: things the code already says, or the milestone checklist (that is
   Uzbekistan covering professional, service, physical, seasonal/agricultural and
   temporary/shift work. Client specification: [docs/SPEC.md](docs/SPEC.md)
   (converted from the client's approval-version .docx, Tashkent 2026).
-- **Repo pair**: this Flutter client plus `d:\Dev\tgbots\headhunter-backend`
+- **Repo pair**: this Flutter client plus `D:\Dev\headhunter-backend`
   (NestJS). Separate GitHub repos under `sherali-abdukakhkharov`. A Claude Code
   session rooted here can edit both (`.claude/settings.json`).
 - **One app, three roles.** Candidates, employers **and administrators** all use
@@ -500,6 +500,26 @@ The in-app notification list has no push dependency and can be pulled forward at
 no cost if the client wants notification history earlier.
 
 ## Traps already paid for
+
+### 2026-12-21 - The admin dashboard counts employer *profiles*, so a half-registered employer is invisible
+The client's administrator reported "two employers cannot be added" with a
+screenshot of an unchanged dashboard. Nothing had failed: two people took the
+employer role and never saved the company form, and §10.1's employer figure
+counts `employers` rows. In December 22 accounts took the role without a
+profile against 6 with one — they went to post a vacancy or search, met
+"fill in your employer profile first", and stopped. 1.37.0 answers both sides:
+the dashboard shows "new without a profile" and leads to the user list
+filtered to them (`withoutEmployerProfile`), and a new employer now lands on
+the company form instead of the dashboard. If the administrator reports a
+missing employer again, look for the role without the row before anything else.
+
+### 2026-12-21 - `dart format` over the tree reformats ~90 files; the repo is not formatter-clean
+The formatter in this SDK disagrees with how much of the tree was written (long
+cascades, `ref.read(x).open(` chains). CI does not run it, so a sweep produces a
+diff that is mostly someone else's code. Format only the files a change
+creates. And note `wire_contract_test.dart` reads repositories as **text**: a
+doc comment containing a quoted dio call is read as a route, and a path held in
+a variable is not read at all — so each call keeps its path literal.
 
 ### 2026-08-28 - A `ref.read` of an auto-disposing provider is only valid until the next await
 The 1.29.0 audit found this twice in one build, in code written weeks apart, and

@@ -230,8 +230,9 @@ void main() {
       // *destination* rather than the row, which is what lets one turn on by
       // passing an `onTap` and changing nothing else here. Kept as a count so
       // that a counter without a screen cannot quietly grow a chevron that
-      // leads to a placeholder.
-      expect(chevrons(), findsNWidgets(5));
+      // leads to a placeholder. Six since 2026-12-21: employers who took the
+      // role and never saved the form lead to the user list filtered to them.
+      expect(chevrons(), findsNWidgets(6));
     });
 
     testWidgets('an empty set of queues is a sentence, not three zeros', (

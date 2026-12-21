@@ -40,6 +40,7 @@ class UserSearchFilters {
     this.status,
     this.registeredFrom,
     this.registeredTo,
+    this.withoutEmployerProfile = false,
   });
 
   /// The server's own minimum, restated so the screen stops where the API
@@ -60,6 +61,11 @@ class UserSearchFilters {
   /// `yyyy-MM-dd`, inclusive.
   final String? registeredTo;
 
+  /// Only accounts that hold the employer role and never saved the employer
+  /// form. The dashboard counts profiles, so these are the people it cannot
+  /// show — "two employers could not be added" (2026-12-15) was two of them.
+  final bool withoutEmployerProfile;
+
   /// The query the repository sends. An unset filter is **omitted**, never
   /// sent as null: the server reads an absent key as no constraint and has no
   /// reading at all for a present empty one.
@@ -70,6 +76,8 @@ class UserSearchFilters {
     'status': ?status?.wire,
     'registeredFrom': ?_trimmed(registeredFrom),
     'registeredTo': ?_trimmed(registeredTo),
+    // A string, as every query value is on the wire; the DTO maps 'true'.
+    if (withoutEmployerProfile) 'withoutEmployerProfile': 'true',
   };
 
   /// [phone] reduced to what the stored number actually looks like.

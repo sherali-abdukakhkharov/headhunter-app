@@ -17,6 +17,53 @@ Both rules are now enforced by `release-apk.yml`, which refuses to build when th
 tag and this file disagree. They had been documented in three places and broken in
 three releases out of four.
 
+## 1.37.0+50 — 2026-12-21
+
+Builds 48 and 49 were iOS-only re-uploads of 1.36.0 for App Store review.
+
+### Added
+
+- **An employer's whole profile and every vacancy, for an administrator.**
+  Reported by the client's administrator on 2026-12-21: moderation shows only
+  what is waiting, and approving an employer takes them out of the queue, so
+  there was nowhere to see what a company had published or that an approved
+  employer still existed. An account holding the employer role now has a
+  "profile and vacancies" row: the company's fields, its verification badge,
+  and every vacancy in any status with its applications. A vacancy opens §10.2's
+  review, which now offers **pause and remove on a live vacancy** — until now
+  reachable only through a complaint. The verification card links to the same
+  screen. `GET /admin/users/:userId/employer` (backend `8c39121`).
+- **A candidate's anketa, read-only.** Drawn from the same schema as the
+  candidate's own form, so every label is the question they answered and every
+  dictionary id is resolved (BR-13); work history, education and files below,
+  files opened through the administrator's own download route. Every read is
+  logged on the server (§11.1), which is why it is a screen of its own and not
+  part of the account card. `GET /admin/users/:userId/candidate`.
+- **"New without a profile" on the dashboard.** Accounts that took the
+  employer role in the period and never saved the form — the dashboard's
+  employer count is of profiles, so these were invisible, and two of them were
+  the "employers that cannot be added" the administrator reported on
+  2026-12-15. The figure leads to the user list filtered to them, and the
+  filter is also a chip on the search screen.
+
+### Changed
+
+- **A new employer lands on the company form**, not the dashboard. In December
+  22 of 28 new employers never opened it.
+
+### Fixed
+
+- **Every account's history began "By the platform, when the date passed",
+  with `registration` printed under it.** A row with no previous status is the
+  account's creation, and now says "Registered"; the server's two Telegram
+  codes are worded, and the plain sign-up code is not shown at all.
+
+Not verified here: nothing was run on a device; there is no Gradle or Xcode in
+this session. The two new reads are pinned at the transport and cross-checked
+against the backend's controller decorators; both screens, the history row,
+the dashboard figure, the search filter and the employer's landing are covered
+by widget tests at 360pt in English only.
+
 ## 1.36.0+47 — 2026-09-24
 
 ### Changed

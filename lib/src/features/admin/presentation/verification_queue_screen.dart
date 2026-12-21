@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:jobbridge_app/l10n/generated/app_l10n.dart';
 import 'package:jobbridge_app/src/core/design/design.dart';
 import 'package:jobbridge_app/src/core/files/attachment_opener.dart';
 import 'package:jobbridge_app/src/core/network/api_exception.dart';
+import 'package:jobbridge_app/src/core/router/routes.dart';
 import 'package:jobbridge_app/src/features/admin/data/admin_repository.dart';
 import 'package:jobbridge_app/src/features/admin/domain/admin_decision.dart';
 import 'package:jobbridge_app/src/features/admin/domain/queue_wait.dart';
@@ -191,6 +193,20 @@ class _SubmissionCard extends ConsumerWidget {
               style: HhTypography.caption,
             ),
           ],
+
+          // The whole profile and every vacancy, which this card cannot hold
+          // — and which is the only way back to an employer once a decision
+          // has taken them out of this queue.
+          const SizedBox(height: HhSpace.sm),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: HhButton.text(
+              label: l10n.adminOpenEmployerProfile,
+              onPressed: () => GoRouter.of(
+                context,
+              ).go(Routes.adminUserEmployerFor(item.employerUserId)),
+            ),
+          ),
 
           const SizedBox(height: HhSpace.lg),
           Text(l10n.adminEvidenceTitle, style: HhTypography.label),

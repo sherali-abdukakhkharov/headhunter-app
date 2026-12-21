@@ -3411,4 +3411,110 @@ class AppL10nEn extends AppL10n {
   @override
   String get pushChannelDescription =>
       'Answers to your applications, invitations, messages and interviews.';
+
+  @override
+  String get adminUserHistoryRegistered => 'Registered';
+
+  @override
+  String get adminUserHistoryViaTelegram => 'Signed up through Telegram';
+
+  @override
+  String get adminUserHistoryTelegramLinked => 'Telegram account linked';
+
+  @override
+  String get adminUserEmployerProfile => 'Employer profile and vacancies';
+
+  @override
+  String get adminUserCandidateProfile => 'Candidate profile';
+
+  @override
+  String get adminEmployerNoProfileTitle =>
+      'The employer profile is not filled in';
+
+  @override
+  String get adminEmployerNoProfileBody =>
+      'This account chose the employer role but never saved the company form. Until it does, it is not counted among employers, does not reach verification and cannot post vacancies.';
+
+  @override
+  String adminEmployerVerifiedOn(String date) {
+    return 'Verified $date';
+  }
+
+  @override
+  String adminEmployerVacancies(int count) {
+    return 'Vacancies ($count)';
+  }
+
+  @override
+  String get adminEmployerNoVacancies =>
+      'This employer has not created any vacancies yet.';
+
+  @override
+  String get adminEmployerNoVacanciesUnverified =>
+      'No vacancies yet. An employer can publish vacancies only after verification.';
+
+  @override
+  String adminEmployerVacancyPublished(String date) {
+    return 'Published $date';
+  }
+
+  @override
+  String adminEmployerVacancyCreated(String date) {
+    return 'Created $date';
+  }
+
+  @override
+  String adminEmployerVacancyApplications(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count applications',
+      one: '1 application',
+      zero: 'No applications',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminFieldNotGiven => 'Not given';
+
+  @override
+  String get adminCandidateNotStartedTitle =>
+      'The candidate has not filled in the profile';
+
+  @override
+  String get adminCandidateNotStartedBody =>
+      'The account has the candidate role, but the profile form was never saved, so employers cannot find it in search.';
+
+  @override
+  String get adminCandidateIncomplete =>
+      'Not all required fields are filled in, so the profile is not shown in search.';
+
+  @override
+  String get adminCandidateExperience => 'Work experience';
+
+  @override
+  String get adminCandidateEducation => 'Education';
+
+  @override
+  String get adminCandidateNoExperience => 'No work experience given.';
+
+  @override
+  String get adminCandidateNoEducation => 'No education given.';
+
+  @override
+  String get adminCandidateNoFiles => 'No files uploaded.';
+
+  @override
+  String get adminVacancyNoActions =>
+      'No action is available for a vacancy in this status.';
+
+  @override
+  String get adminOpenEmployerProfile => 'Profile and vacancies';
+
+  @override
+  String get adminEmployersWithoutProfile => 'New without a profile';
+
+  @override
+  String get adminUserSearchNoEmployerProfile => 'No employer profile';
 }
